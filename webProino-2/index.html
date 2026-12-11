@@ -1,16 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-audience="mahasiswa" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Sahabat Udara Bersih — Telemetri Kualitas Udara Sekolah</title>
-  
-  <!-- Unslopped Clean Stylesheet -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sahabat Udara Bersih: Telemetri Kualitas Udara</title>
   <link rel="stylesheet" href="style.css" />
-  
-  <!-- Lucide Line Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
 
 <body>
@@ -18,52 +14,71 @@
   <header class="app-header">
     <div class="header-container">
       <div class="brand-section">
-        <div class="brand-mark" onclick="pokeMascot()" style="cursor: pointer;" title="Klik Si Cero!">
-          <span style="font-size: 20px;">☁️</span>
-        </div>
+        <button type="button" class="brand-mark" onclick="handleBrandClick()" aria-label="Logo Sahabat Udara Bersih">
+          <span class="mhs-only" aria-hidden="true">
+            <i data-lucide="wind" style="width: 19px; height: 19px;"></i>
+          </span>
+          <span class="anak-only" aria-hidden="true" style="font-size: 19px;">☁️</span>
+        </button>
         <div class="brand-titles">
           <span class="brand-title">Sahabat Udara Bersih</span>
-          <span class="brand-meta mono">Pahlawan Cilik Udara Segar 🎒</span>
+          <span class="brand-meta mono">
+            <span class="mhs-only">Telemetri Kualitas Udara Kampus</span>
+            <span class="anak-only">Pahlawan Cilik Udara Segar 🎒</span>
+          </span>
         </div>
       </div>
 
-      <!-- Navigasi Menu Tab (Ramah Anak) -->
-      <nav class="app-nav" id="appNav">
-        <button class="nav-link active" onclick="switchTab('monitoring', event)">
-          <span>🌤️ Pantau Udara</span>
+      <!-- Navigasi Menu Tab -->
+      <nav class="app-nav" id="appNav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-link active" data-tab="monitoring" onclick="switchTab('monitoring', event)">
+          <span class="mhs-only">Pemantauan</span>
+          <span class="anak-only">🌤️ Pantau Udara</span>
         </button>
-        <button class="nav-link" onclick="switchTab('standar', event)">
-          <span>🌿 Buku Standar</span>
+        <button type="button" class="nav-link" data-tab="standar" onclick="switchTab('standar', event)">
+          <span class="mhs-only">Baku Mutu</span>
+          <span class="anak-only">🌿 Buku Standar</span>
         </button>
-        <button class="nav-link" onclick="switchTab('kenali', event)">
-          <span>☁️ Kenali Asap</span>
+        <button type="button" class="nav-link" data-tab="kenali" onclick="switchTab('kenali', event)">
+          <span class="mhs-only">Jenis Polutan</span>
+          <span class="anak-only">☁️ Kenali Asap</span>
         </button>
-        <button class="nav-link" onclick="switchTab('asal', event)">
-          <span>🏭 Asal Asap</span>
+        <button type="button" class="nav-link" data-tab="asal" onclick="switchTab('asal', event)">
+          <span class="mhs-only">Sumber Emisi</span>
+          <span class="anak-only">🏭 Asal Asap</span>
         </button>
-        <button class="nav-link" onclick="switchTab('dampak', event)">
-          <span>🩺 Efek Tubuh</span>
+        <button type="button" class="nav-link" data-tab="dampak" onclick="switchTab('dampak', event)">
+          <span class="mhs-only">Dampak Klinis</span>
+          <span class="anak-only">🩺 Efek Tubuh</span>
         </button>
-        <button class="nav-link" onclick="switchTab('game', event)">
-          <span>🎮 Game Seru</span>
+        <button type="button" class="nav-link" data-tab="game" onclick="switchTab('game', event)">
+          <span class="mhs-only">Simulasi</span>
+          <span class="anak-only">🎮 Game Seru</span>
         </button>
       </nav>
 
-      <!-- Pilihan Tema & Menu Mobile -->
+      <!-- Pilihan Tema (Mahasiswa / Anak-anak), Mode Warna, & Menu Mobile -->
       <div class="header-actions">
-        <div class="theme-switch" role="radiogroup" aria-label="Pilihan Tema Tampilan">
-          <button class="theme-btn active" id="btnThemeLight" onclick="setAppTheme('light')" aria-label="Tema Terang">
-            <span class="theme-emoji">☀️</span>
-            <span class="theme-label">Terang</span>
+        <div class="audience-switch" role="radiogroup" aria-label="Pilih Tema Pengguna">
+          <button type="button" class="audience-btn active" id="btnAudienceMahasiswa" role="radio" aria-checked="true" onclick="setAudienceTheme('mahasiswa')">
+            Mahasiswa
           </button>
-          <button class="theme-btn" id="btnThemeDark" onclick="setAppTheme('dark')" aria-label="Tema Gelap">
-            <span class="theme-emoji">🌙</span>
-            <span class="theme-label">Malam</span>
+          <button type="button" class="audience-btn" id="btnAudienceAnak" role="radio" aria-checked="false" onclick="setAudienceTheme('anak')">
+            <span class="anak-only" aria-hidden="true">🎒</span>
+            <span>Anak-anak</span>
           </button>
         </div>
 
-        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu">
-          <i data-lucide="menu" style="width: 18px; height: 18px;"></i>
+        <button type="button" class="color-mode-btn" id="btnColorMode" onclick="toggleColorMode()" aria-label="Ubah mode warna terang atau gelap">
+          <span id="colorModeIcon" aria-hidden="true">
+            <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
+          </span>
+          <span class="color-mode-label" id="colorModeLabel">Malam</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="appNav" aria-label="Buka menu navigasi">
+          <i data-lucide="menu" style="width: 17px; height: 17px;" aria-hidden="true"></i>
+          <span>Menu</span>
         </button>
       </div>
     </div>
@@ -71,124 +86,194 @@
 
   <main class="main-content">
     <!-- =========================================================================
-         1. MONITORING SECTION (Primary Instrument Moment)
+         1. MONITORING SECTION
          ========================================================================= -->
     <section id="monitoring" class="section-view active">
       <div class="content-card">
         <div class="card-top">
           <div class="card-top-info">
-            <h2>🌤️ Pemantauan Udara Kelas &amp; Sekolah</h2>
-            <p>Yuk lihat kualitas udara ruangan belajar kita bersama Si Cero! 🌱🎒</p>
+            <h1>
+              <span class="mhs-only">Pemantauan Kualitas Udara Ruangan</span>
+              <span class="anak-only">🌤️ Pemantauan Udara Kelas &amp; Sekolah</span>
+            </h1>
+            <p>
+              <span class="mhs-only">Pembacaan sensor MQ-135 dan DHT11 secara real-time untuk ruang kuliah dan laboratorium.</span>
+              <span class="anak-only">Yuk lihat kualitas udara ruangan belajar kita bersama Si Cero! 🌱🎒</span>
+            </p>
           </div>
-          <!-- Signature Detail: Calibration Tag -->
-          <div class="station-stamp mono">
-            <span class="station-pulse-dot" id="stationDot"></span>
-            <span>Stasiun Cilik ESP32 · LIVE 📡</span>
+          <div class="station-stamp mono" id="stationStamp">
+            <span class="station-pulse-dot" id="stationDot" aria-hidden="true"></span>
+            <span id="stationText">Menghubungkan ESP32...</span>
           </div>
         </div>
 
         <div class="instrument-stage">
-          <!-- Maskot Ramah Anak: Si Cero (Si Awan Cilik Sahabat Udara) -->
-          <div class="mascot-card mascot-good" id="mascotCard">
+          <!-- Panel Ringkasan Teknis (Khusus Tema Mahasiswa) -->
+          <div class="advisory-card mhs-only" id="advisoryCard">
+            <div class="advisory-header">
+              <span class="advisory-kicker">Analisis Kondisi Ruangan</span>
+              <span class="advisory-badge" id="advisoryBadge">Menunggu Data</span>
+            </div>
+            <p class="advisory-summary" id="advisorySummary">
+              Sedang mengambil data telemetri dari Firebase Realtime Database. Pilih salah satu skenario simulasi di bawah untuk menguji ambang batas tanpa menunggu perangkat aktif.
+            </p>
+            <div class="advisory-action" id="advisoryAction">
+              <b>Rekomendasi:</b> Pastikan stasiun ESP32 terhubung ke jaringan WiFi atau gunakan tombol uji simulasi.
+            </div>
+          </div>
+
+          <!-- Maskot Ramah Anak: Si Cero (Khusus Tema Anak-anak) -->
+          <div class="mascot-card mascot-good anak-only" id="mascotCard">
             <div class="mascot-avatar-wrap">
-              <div class="mascot-avatar" id="mascotAvatar" onclick="pokeMascot()" title="Klik Si Cero untuk menyapa!">☁️😄✨</div>
-              <span class="mascot-badge" id="mascotBadge" onclick="pokeMascot()">Si Cero</span>
+              <button type="button" class="mascot-avatar-btn" id="mascotAvatar" onclick="pokeMascot()" aria-label="Sapa maskot Si Cero" title="Klik Si Cero untuk menyapa!">☁️😄✨</button>
+              <span class="mascot-badge">Si Cero</span>
             </div>
             <div class="mascot-bubble">
               <div class="mascot-bubble-header">
                 <span class="mascot-name">Si Cero berkata:</span>
-                <span class="mascot-status-tag" id="mascotStatusTag">🌟 Udara Segar Juara!</span>
+                <span class="mascot-status-tag" id="mascotStatusTag">⏳ Menunggu Sensor</span>
               </div>
               <p class="mascot-speech" id="mascotSpeech">
-                "Hore! Udaranya sejuuuk dan segar sekali! Paru-paru kita sehat, belajar di kelas jadi makin fokus dan cerdas! 🎒🍃"
+                "Halo! Si Cero sedang menunggu kiriman data dari alat sensor kelas. Kamu juga bisa klik tombol simulasi di bawah untuk mencoba!"
               </p>
               <div class="mascot-tip" id="mascotTip">
-                💡 <b>Tips Cero:</b> Udara bersih membuat konsentrasi belajar kita semakin hebat!
+                💡 <b>Tips Cero:</b> Udara bersih dan kelembapan nyaman bikin belajar makin semangat!
               </div>
             </div>
           </div>
 
           <!-- Primary Telemetry Dial -->
           <div class="dial-container">
-            <svg class="dial-svg" viewBox="0 0 190 190">
+            <svg class="dial-svg" viewBox="0 0 190 190" aria-hidden="true">
               <circle class="dial-track" cx="95" cy="95" r="85"></circle>
               <circle class="dial-arc" id="dialArc" cx="95" cy="95" r="85"></circle>
             </svg>
             <div class="dial-readout">
-              <span class="readout-label">🍃 Napas Bersih (CO₂)</span>
-              <span class="readout-value mono" id="valPM">520</span>
-              <span class="readout-unit mono">ppm (Partikel)</span>
+              <span class="readout-label">
+                <span class="mhs-only">Konsentrasi CO₂</span>
+                <span class="anak-only">🍃 Napas Bersih (CO₂)</span>
+              </span>
+              <span class="readout-value mono" id="valPM">--</span>
+              <span class="readout-unit mono">
+                <span class="mhs-only">ppm</span>
+                <span class="anak-only">ppm (Partikel)</span>
+              </span>
             </div>
           </div>
 
           <!-- Status Strip -->
-          <div class="status-strip" id="statusStrip">
-            <div class="status-dot" id="statusDot"></div>
+          <div class="status-strip" id="statusStrip" role="status" aria-live="polite">
+            <div class="status-dot" id="statusDot" aria-hidden="true"></div>
             <div class="status-text-block">
-              <h3 id="statusTitle">Kualitas Udara Sangat Baik &amp; Segar 🌟</h3>
-              <p id="statusDesc">Konsentrasi CO₂ 520 ppm &amp; CO 1.2 ppm dalam rentang aman. Sirkulasi udara berfungsi optimal!</p>
+              <h2 id="statusTitle">Menghubungkan ke Stasiun Sensor...</h2>
+              <p id="statusDesc">Menunggu pembacaan CO₂, CO, suhu, dan kelembapan (humidity) dari Firebase.</p>
             </div>
           </div>
 
-          <!-- 3-Column Telemetry Grid -->
+          <!-- 4-Card Telemetry Grid (CO2, CO, Suhu, Humidity) -->
           <div class="telemetry-grid">
-            <div class="telemetry-card" onclick="openDetailModal('standar_co2')" style="cursor: pointer;" title="Klik untuk panduan standar CO₂">
+            <button type="button" class="telemetry-card" onclick="openDetailModal('standar_co2')">
               <div class="telemetry-head">
-                <span class="telemetry-name">🍃 Kadar CO₂ (Napas Ruangan)</span>
-                <span class="telemetry-chip mono good" id="chipCO2">Sangat Baik</span>
+                <span class="telemetry-name">
+                  <span class="mhs-only">Karbon Dioksida (CO₂)</span>
+                  <span class="anak-only">🍃 Kadar CO₂ (Napas Ruangan)</span>
+                </span>
+                <span class="telemetry-chip mono" id="chipCO2">Memuat</span>
               </div>
-              <div class="telemetry-val mono" id="valPMTile">520 ppm</div>
-              <div class="telemetry-sub mono">Rentang Segar Belajar: 400 – 1.000 ppm</div>
-            </div>
+              <div class="telemetry-val mono" id="valPMTile">-- ppm</div>
+              <div class="telemetry-sub">
+                <span class="mono">Ideal: 400 - 1.000 ppm</span>
+                <span class="telemetry-cue">Panduan</span>
+              </div>
+            </button>
 
-            <div class="telemetry-card" onclick="openDetailModal('standar_co')" style="cursor: pointer;" title="Klik untuk panduan standar CO">
+            <button type="button" class="telemetry-card" onclick="openDetailModal('standar_co')">
               <div class="telemetry-head">
-                <span class="telemetry-name">🚗 Gas Knalpot (Karbon Monoksida)</span>
-                <span class="telemetry-chip mono good" id="chipCO">Aman</span>
+                <span class="telemetry-name">
+                  <span class="mhs-only">Karbon Monoksida (CO)</span>
+                  <span class="anak-only">🚗 Gas Knalpot (CO)</span>
+                </span>
+                <span class="telemetry-chip mono" id="chipCO">Memuat</span>
               </div>
-              <div class="telemetry-val mono" id="valCO">1.2 ppm</div>
-              <div class="telemetry-sub mono">Batas Aman Tubuh: 0 – 9 ppm</div>
-            </div>
+              <div class="telemetry-val mono" id="valCO">-- ppm</div>
+              <div class="telemetry-sub">
+                <span class="mono">Batas aman: 0 - 9 ppm</span>
+                <span class="telemetry-cue">Panduan</span>
+              </div>
+            </button>
 
             <div class="telemetry-card">
               <div class="telemetry-head">
-                <span class="telemetry-name">🌡️ Suhu Ruangan Kelas</span>
-                <span class="telemetry-chip mono">Sensor DHT11</span>
+                <span class="telemetry-name">
+                  <span class="mhs-only">Suhu Ruangan (DHT11)</span>
+                  <span class="anak-only">🌡️ Suhu Ruangan Kelas</span>
+                </span>
+                <span class="telemetry-chip mono" id="chipTemp">Sensor DHT11</span>
               </div>
-              <div class="telemetry-val mono" id="valTemp">29.0°C</div>
-              <div class="telemetry-sub mono">Suhu Nyaman untuk Belajar</div>
+              <div class="telemetry-val mono" id="valTemp">-- °C</div>
+              <div class="telemetry-sub">
+                <span class="mono">Nyaman: 20 - 26 °C</span>
+              </div>
             </div>
+
+            <button type="button" class="telemetry-card" onclick="openDetailModal('standar_humidity')">
+              <div class="telemetry-head">
+                <span class="telemetry-name">
+                  <span class="mhs-only">Kelembapan Udara (Humidity)</span>
+                  <span class="anak-only">💧 Kelembapan Udara (Humidity)</span>
+                </span>
+                <span class="telemetry-chip mono" id="chipHumidity">Memuat</span>
+              </div>
+              <div class="telemetry-val mono" id="valHumidity">-- %</div>
+              <div class="telemetry-sub">
+                <span class="mono">Ideal: 40 - 60 % RH</span>
+                <span class="telemetry-cue">Panduan</span>
+              </div>
+            </button>
           </div>
 
           <!-- Banner Panduan Baku Mutu -->
-          <div class="standard-banner" onclick="switchTab('standar', event)">
-            <div class="standard-banner-icon">
+          <button type="button" class="standard-banner" onclick="switchTab('standar')">
+            <div class="standard-banner-icon" aria-hidden="true">
               <i data-lucide="book-open" style="width: 16px; height: 16px;"></i>
             </div>
             <div class="standard-banner-text">
-              <b>Buku Standar Udara Sehat:</b> CO₂ segar <b>400–1.000 ppm</b> &amp; CO aman <b>0–9 ppm</b>. Yuk klik untuk baca panduan bergambar lengkap!
+              <span class="mhs-only"><b>Acuan Baku Mutu Ruangan:</b> CO₂ normal <b>400-1.000 ppm</b>, CO aman <b>0-9 ppm</b>, dan kelembapan ideal <b>40-60% RH</b>.</span>
+              <span class="anak-only"><b>Buku Standar Udara Sehat:</b> CO₂ segar <b>400-1.000 ppm</b>, CO aman <b>0-9 ppm</b>, dan kelembapan <b>40-60%</b>. Yuk klik untuk baca panduan lengkap!</span>
             </div>
             <span class="standard-banner-link">
-              <span>Buka Buku</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <span class="mhs-only">Lihat Tabel</span>
+              <span class="anak-only">Buka Buku</span>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </span>
-          </div>
+          </button>
 
           <!-- Simulation Bar -->
           <div class="simulation-bar">
-            <span class="simulation-caption">🎮 Tombol Uji Coba Simulasi Sensor (Yuk Coba Klik!)</span>
+            <span class="simulation-caption">
+              <span class="mhs-only">Mode Uji Ambang Batas Sensor</span>
+              <span class="anak-only">🎮 Tombol Uji Coba Simulasi Sensor (Yuk Coba Klik!)</span>
+            </span>
             <div class="simulation-group">
-              <button class="simulation-btn active" onclick="setSensorLevel('good', event)">
-                <i data-lucide="check" style="width: 14px; height: 14px;"></i>
-                <span>🟢 Udara Segar (400-800)</span>
+              <button type="button" class="simulation-btn" id="simBtnLive" onclick="setLiveMode(event)">
+                <i data-lucide="radio" style="width: 14px; height: 14px;" aria-hidden="true"></i>
+                <span class="mhs-only">Live ESP32</span>
+                <span class="anak-only">📡 Data Asli</span>
               </button>
-              <button class="simulation-btn" onclick="setSensorLevel('mid', event)">
-                <i data-lucide="alert-triangle" style="width: 14px; height: 14px;"></i>
-                <span>🟡 Ruang Pengap (1000-2000)</span>
+              <button type="button" class="simulation-btn" id="simBtnGood" onclick="setSensorLevel('good', event)">
+                <i data-lucide="check" style="width: 14px; height: 14px;" aria-hidden="true"></i>
+                <span class="mhs-only">Optimal (520 ppm)</span>
+                <span class="anak-only">🟢 Udara Segar</span>
               </button>
-              <button class="simulation-btn" onclick="setSensorLevel('bad', event)">
-                <i data-lucide="alert-octagon" style="width: 14px; height: 14px;"></i>
-                <span>🔴 Asap Bahaya (&gt;2000)</span>
+              <button type="button" class="simulation-btn" id="simBtnMid" onclick="setSensorLevel('mid', event)">
+                <i data-lucide="alert-triangle" style="width: 14px; height: 14px;" aria-hidden="true"></i>
+                <span class="mhs-only">Waspada (1420 ppm)</span>
+                <span class="anak-only">🟡 Ruang Pengap</span>
+              </button>
+              <button type="button" class="simulation-btn" id="simBtnBad" onclick="setSensorLevel('bad', event)">
+                <i data-lucide="alert-octagon" style="width: 14px; height: 14px;" aria-hidden="true"></i>
+                <span class="mhs-only">Bahaya (2850 ppm)</span>
+                <span class="anak-only">🔴 Asap Bahaya</span>
               </button>
             </div>
           </div>
@@ -197,14 +282,20 @@
     </section>
 
     <!-- =========================================================================
-         STANDAR KUALITAS UDARA RUANGAN (CO₂ & CO) SECTION
+         2. STANDAR KUALITAS UDARA RUANGAN (CO₂, CO & HUMIDITY)
          ========================================================================= -->
     <section id="standar" class="section-view">
       <div class="content-card">
         <div class="card-top">
           <div class="card-top-info">
-            <h2>🌿 Buku Pintar Standar Kualitas Udara (CO₂ &amp; CO)</h2>
-            <p>Panduan seru mengetahui batas udara sehat agar kita tetap bugar dan cerdas di sekolah! 🏫🎒</p>
+            <h1>
+              <span class="mhs-only">Baku Mutu Kualitas Udara Dalam Ruangan</span>
+              <span class="anak-only">🌿 Buku Pintar Standar Kualitas Udara</span>
+            </h1>
+            <p>
+              <span class="mhs-only">Parameter acuan untuk konsentrasi CO₂, CO, dan kelembapan udara relatif (RH) berdasarkan standar kualitas udara ruangan.</span>
+              <span class="anak-only">Panduan seru mengetahui batas udara sehat agar kita tetap bugar dan cerdas di sekolah! 🏫🎒</span>
+            </p>
           </div>
         </div>
 
@@ -212,12 +303,16 @@
           <!-- 1. Karbon Dioksida (CO₂) -->
           <div class="standard-card">
             <div class="standard-header">
-              <div class="standard-header-icon co2">
-                <span>🍃</span>
+              <div class="standard-header-icon co2" aria-hidden="true">
+                <span class="mhs-only"><i data-lucide="wind" style="width: 20px; height: 20px;"></i></span>
+                <span class="anak-only">🍃</span>
               </div>
               <div class="standard-header-info">
-                <h3>1. Karbon Dioksida (CO₂)</h3>
-                <p>Gas dari napas kita dan sirkulasi udara bersih di dalam ruangan</p>
+                <h2>1. Karbon Dioksida (CO₂)</h2>
+                <p>
+                  <span class="mhs-only">Indikator kepadatan penghuni dan kecukupan pertukaran udara ventilasi</span>
+                  <span class="anak-only">Gas dari napas kita dan sirkulasi udara bersih di dalam ruangan</span>
+                </p>
               </div>
             </div>
 
@@ -227,33 +322,48 @@
 
             <div class="standard-tiers">
               <div class="standard-tier-row">
-                <span class="standard-range">400 – 800 ppm</span>
-                <span class="standard-tag good">🌟 Juara Segar</span>
-                <span class="standard-desc">Kualitas udara sangat baik dan segar (ventilasi/sirkulasi udara berfungsi optimal).</span>
+                <span class="standard-range">400 - 800 ppm</span>
+                <span class="standard-tag good">
+                  <span class="mhs-only">Optimal</span>
+                  <span class="anak-only">🌟 Juara Segar</span>
+                </span>
+                <span class="standard-desc">Kualitas udara sangat baik dan segar; ventilasi atau sirkulasi udara berfungsi optimal.</span>
               </div>
 
               <div class="standard-tier-row">
-                <span class="standard-range">801 – 1.000 ppm</span>
-                <span class="standard-tag good">👍 Normal Sehat</span>
-                <span class="standard-desc">Batas normal, mulai ada penumpukan CO₂ ringan dari aktivitas atau napas penghuni.</span>
+                <span class="standard-range">801 - 1.000 ppm</span>
+                <span class="standard-tag good">
+                  <span class="mhs-only">Normal</span>
+                  <span class="anak-only">👍 Normal Sehat</span>
+                </span>
+                <span class="standard-desc">Batas normal ruangan berpenghuni; mulai terjadi akumulasi CO₂ ringan dari respirasi.</span>
               </div>
 
               <div class="standard-tier-row">
-                <span class="standard-range">1.001 – 2.000 ppm</span>
-                <span class="standard-tag mid">🥱 Bikin Ngantuk</span>
-                <span class="standard-desc">Kualitas udara mulai buruk, dapat menyebabkan rasa kantuk, kurang fokus, dan konsentrasi menurun.</span>
+                <span class="standard-range">1.001 - 2.000 ppm</span>
+                <span class="standard-tag mid">
+                  <span class="mhs-only">Menurun</span>
+                  <span class="anak-only">🥱 Bikin Ngantuk</span>
+                </span>
+                <span class="standard-desc">Kualitas udara mulai menurun; dapat memicu rasa kantuk, kelelahan kognitif, dan turunnya konsentrasi.</span>
               </div>
 
               <div class="standard-tier-row">
-                <span class="standard-range">2.001 – 5.000 ppm</span>
-                <span class="standard-tag bad">🤕 Pusing &amp; Lesu</span>
-                <span class="standard-desc">Kualitas udara buruk, berpotensi memicu sakit kepala, pusing, dan gejala Sick Building Syndrome.</span>
+                <span class="standard-range">2.001 - 5.000 ppm</span>
+                <span class="standard-tag bad">
+                  <span class="mhs-only">Buruk</span>
+                  <span class="anak-only">🤕 Pusing &amp; Lesu</span>
+                </span>
+                <span class="standard-desc">Kualitas udara buruk; berpotensi memicu sakit kepala, pusing, dan gejala Sick Building Syndrome.</span>
               </div>
 
               <div class="standard-tier-row">
                 <span class="standard-range">Di atas 5.000 ppm</span>
-                <span class="standard-tag danger">🚨 Bahaya Merah!</span>
-                <span class="standard-desc">Kondisi berbahaya, memerlukan tindakan ventilasi atau pengosongan ruangan segera.</span>
+                <span class="standard-tag danger">
+                  <span class="mhs-only">Berbahaya</span>
+                  <span class="anak-only">🚨 Bahaya Merah!</span>
+                </span>
+                <span class="standard-desc">Kondisi berbahaya; memerlukan tindakan ventilasi penuh atau pengosongan ruangan segera.</span>
               </div>
             </div>
           </div>
@@ -261,12 +371,16 @@
           <!-- 2. Karbon Monoksida (CO) -->
           <div class="standard-card">
             <div class="standard-header">
-              <div class="standard-header-icon co">
-                <span>🚗</span>
+              <div class="standard-header-icon co" aria-hidden="true">
+                <span class="mhs-only"><i data-lucide="alert-triangle" style="width: 20px; height: 20px;"></i></span>
+                <span class="anak-only">🚗</span>
               </div>
               <div class="standard-header-info">
-                <h3>2. Karbon Monoksida (CO)</h3>
-                <p>Gas beracun tak berbau dari asap knalpot kendaraan dan pembakaran sampah</p>
+                <h2>2. Karbon Monoksida (CO)</h2>
+                <p>
+                  <span class="mhs-only">Gas toksik tidak berbau hasil pembakaran tidak sempurna kendaraan atau limbah</span>
+                  <span class="anak-only">Gas beracun tak berbau dari asap knalpot kendaraan dan pembakaran sampah</span>
+                </p>
               </div>
             </div>
 
@@ -276,33 +390,116 @@
 
             <div class="standard-tiers">
               <div class="standard-tier-row">
-                <span class="standard-range">0 – 9 ppm</span>
-                <span class="standard-tag good">🌟 Super Aman!</span>
-                <span class="standard-desc">Kualitas udara sangat baik dan aman (kadar CO normal lingkungan).</span>
+                <span class="standard-range">0 - 9 ppm</span>
+                <span class="standard-tag good">
+                  <span class="mhs-only">Aman</span>
+                  <span class="anak-only">🌟 Super Aman!</span>
+                </span>
+                <span class="standard-desc">Kualitas udara aman dan berada dalam ambang normal lingkungan.</span>
               </div>
 
               <div class="standard-tier-row">
-                <span class="standard-range">10 – 35 ppm</span>
-                <span class="standard-tag mid">⚠️ Awas Batuk</span>
-                <span class="standard-desc">Batas paparan sedang, berisiko bagi individu sensitif (anak-anak, lansia, penderita asma) jika terpapar lama.</span>
+                <span class="standard-range">10 - 35 ppm</span>
+                <span class="standard-tag mid">
+                  <span class="mhs-only">Paparan Sedang</span>
+                  <span class="anak-only">⚠️ Awas Batuk</span>
+                </span>
+                <span class="standard-desc">Batas paparan sedang; berisiko bagi kelompok sensitif (anak-anak, lansia, penderita asma) pada paparan berkepanjangan.</span>
               </div>
 
               <div class="standard-tier-row">
-                <span class="standard-range">36 – 100 ppm</span>
-                <span class="standard-tag bad">🤢 Pusing &amp; Mual</span>
-                <span class="standard-desc">Kualitas udara buruk, dapat memicu sakit kepala ringan, pusing, mual, dan lelah (setelah paparan 1–2 jam).</span>
+                <span class="standard-range">36 - 100 ppm</span>
+                <span class="standard-tag bad">
+                  <span class="mhs-only">Buruk</span>
+                  <span class="anak-only">🤢 Pusing &amp; Mual</span>
+                </span>
+                <span class="standard-desc">Dapat memicu sakit kepala ringan, pusing, mual, dan kelelahan setelah paparan 1 hingga 2 jam.</span>
               </div>
 
               <div class="standard-tier-row">
-                <span class="standard-range">101 – 400 ppm</span>
-                <span class="standard-tag danger">🚨 Sangat Bahaya</span>
-                <span class="standard-desc">Kualitas udara sangat berbahaya, memicu sakit kepala berat, pusing parah, dan bingung (paparan &gt;30 menit).</span>
+                <span class="standard-range">101 - 400 ppm</span>
+                <span class="standard-tag danger">
+                  <span class="mhs-only">Sangat Bahaya</span>
+                  <span class="anak-only">🚨 Sangat Bahaya</span>
+                </span>
+                <span class="standard-desc">Memicu sakit kepala berat, disorientasi, dan penurunan kesadaran pada paparan lebih dari 30 menit.</span>
               </div>
 
               <div class="standard-tier-row">
                 <span class="standard-range">Di atas 400 ppm</span>
-                <span class="standard-tag danger" style="background-color: #991b1b;">☠️ Darurat Fatal</span>
-                <span class="standard-desc">Kondisi darurat dan fatal, berisiko tinggi menyebabkan kehilangan kesadaran hingga ancaman jiwa.</span>
+                <span class="standard-tag danger">
+                  <span class="mhs-only">Darurat Fatal</span>
+                  <span class="anak-only">☠️ Darurat Fatal</span>
+                </span>
+                <span class="standard-desc">Kondisi darurat toksik akut; berisiko tinggi menyebabkan kehilangan kesadaran hingga fatal.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Kelembapan Udara (Humidity) -->
+          <div class="standard-card">
+            <div class="standard-header">
+              <div class="standard-header-icon humidity" aria-hidden="true">
+                <span class="mhs-only"><i data-lucide="droplets" style="width: 20px; height: 20px;"></i></span>
+                <span class="anak-only">💧</span>
+              </div>
+              <div class="standard-header-info">
+                <h2>3. Kelembapan Udara Relatif (Humidity)</h2>
+                <p>
+                  <span class="mhs-only">Kadar uap air ruangan yang memengaruhi kenyamanan termal dan pertumbuhan mikroorganisme</span>
+                  <span class="anak-only">Banyaknya uap air di udara agar kulit dan tenggorokan tetap nyaman</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="standard-callout">
+              Kelembapan udara relatif (RH) yang ideal untuk ruangan belajar dan kerja berkisar antara <b>40% hingga 60%</b>.
+            </div>
+
+            <div class="standard-tiers">
+              <div class="standard-tier-row">
+                <span class="standard-range">Di bawah 30%</span>
+                <span class="standard-tag mid">
+                  <span class="mhs-only">Terlalu Kering</span>
+                  <span class="anak-only">🏜️ Udara Kering</span>
+                </span>
+                <span class="standard-desc">Udara terlalu kering; dapat mengiritasi tenggorokan, mata perih, dan membuat kulit cepat kering.</span>
+              </div>
+
+              <div class="standard-tier-row">
+                <span class="standard-range">30% - 39%</span>
+                <span class="standard-tag good">
+                  <span class="mhs-only">Agak Kering</span>
+                  <span class="anak-only">🌤️ Cukup Nyaman</span>
+                </span>
+                <span class="standard-desc">Masih dalam batas toleransi ruangan ber-AC, namun tetap disarankan menjaga asupan cairan tubuh.</span>
+              </div>
+
+              <div class="standard-tier-row">
+                <span class="standard-range">40% - 60%</span>
+                <span class="standard-tag good">
+                  <span class="mhs-only">Ideal</span>
+                  <span class="anak-only">💧 Segar Ideal</span>
+                </span>
+                <span class="standard-desc">Rentang kenyamanan termal dan pernapasan optimal serta menekan pertumbuhan jamur dan bakteri.</span>
+              </div>
+
+              <div class="standard-tier-row">
+                <span class="standard-range">61% - 70%</span>
+                <span class="standard-tag mid">
+                  <span class="mhs-only">Agak Lembap</span>
+                  <span class="anak-only">💦 Mulai Gerah</span>
+                </span>
+                <span class="standard-desc">Udara mulai terasa gerah dan berat; tingkatkan sirkulasi udara atau gunakan mode dehumidifier AC.</span>
+              </div>
+
+              <div class="standard-tier-row">
+                <span class="standard-range">Di atas 70%</span>
+                <span class="standard-tag bad">
+                  <span class="mhs-only">Terlalu Lembap</span>
+                  <span class="anak-only">🍄 Terlalu Lembap</span>
+                </span>
+                <span class="standard-desc">Kelembapan berlebih memicu pertumbuhan jamur dinding, tungau debu, dan memperberat rasa pengap ruangan.</span>
               </div>
             </div>
           </div>
@@ -311,216 +508,244 @@
     </section>
 
     <!-- =========================================================================
-         2. KENALI ASAP SECTION
+         3. KENALI ASAP SECTION
          ========================================================================= -->
     <section id="kenali" class="section-view">
       <div class="content-card">
         <div class="card-top">
           <div class="card-top-info">
-            <h2>Karakteristik & Jenis Polutan</h2>
-            <p>Identifikasi visual jenis asap dan tingkat risiko kesehatan pernapasan</p>
+            <h1>
+              <span class="mhs-only">Karakteristik &amp; Jenis Polutan</span>
+              <span class="anak-only">☁️ Kenali Warna &amp; Jenis Asap</span>
+            </h1>
+            <p>
+              <span class="mhs-only">Identifikasi visual jenis asap dan tingkat risiko terhadap sistem pernapasan.</span>
+              <span class="anak-only">Ayo kenali jenis-jenis asap di sekitar kita supaya tahu mana yang berbahaya!</span>
+            </p>
           </div>
         </div>
 
         <div class="cards-grid">
-          <div class="card-item" onclick="openDetailModal('putih')">
+          <button type="button" class="card-item" onclick="openDetailModal('putih')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="cloud" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag good">Risiko Rendah</span>
             </div>
-            <h3>Asap Putih Tipis</h3>
+            <h2>Asap Putih Tipis</h2>
             <p>Didominasi uap air atau pembakaran dedaunan kering dalam skala kecil. Cepat terurai oleh aliran udara.</p>
             <div class="card-item-cue">
               <span>Detail panduan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
 
-          <div class="card-item" onclick="openDetailModal('abu')">
+          <button type="button" class="card-item" onclick="openDetailModal('abu')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="wind" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag mid">Risiko Sedang</span>
             </div>
-            <h3>Asap Abu-abu Kabut</h3>
-            <p>Mengindikasikan pembakaran yang kurang sempurna dengan pelepasan jelaga debu dan senyawa hidrokarbon.</p>
+            <h2>Asap Abu-abu Kabut</h2>
+            <p>Mengindikasikan pembakaran kurang sempurna dengan pelepasan jelaga debu dan senyawa hidrokarbon.</p>
             <div class="card-item-cue">
               <span>Detail panduan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
 
-          <div class="card-item" onclick="openDetailModal('hitam')">
+          <button type="button" class="card-item" onclick="openDetailModal('hitam')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="flame" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag bad">Risiko Tinggi</span>
             </div>
-            <h3>Asap Hitam Pekat</h3>
-            <p>Mengandung gas beracun, jelaga pekat, dan senyawa dioksin dari pembakaran bahan kimia sintetis atau sampah plastik.</p>
+            <h2>Asap Hitam Pekat</h2>
+            <p>Mengandung gas beracun, jelaga pekat, dan senyawa dioksin dari pembakaran bahan kimia sintetis atau plastik.</p>
             <div class="card-item-cue">
               <span>Detail panduan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         3. ASAL ASAP SECTION
+         4. ASAL ASAP SECTION
          ========================================================================= -->
     <section id="asal" class="section-view">
       <div class="content-card">
         <div class="card-top">
           <div class="card-top-info">
-            <h2>Sumber Polusi Lingkungan</h2>
-            <p>Asal emisi udara kotor di sekitar kawasan permukiman dan sekolah</p>
+            <h1>
+              <span class="mhs-only">Sumber Emisi &amp; Polusi Lingkungan</span>
+              <span class="anak-only">🏭 Dari Mana Asal Asap Kotor?</span>
+            </h1>
+            <p>
+              <span class="mhs-only">Pemetaan sumber polutan udara di sekitar kawasan permukiman, kampus, dan sekolah.</span>
+              <span class="anak-only">Yuk cari tahu sumber polusi udara di sekitar rumah dan sekolah kita!</span>
+            </p>
           </div>
         </div>
 
         <div class="cards-grid">
-          <div class="card-item" onclick="openDetailModal('sampah')">
+          <button type="button" class="card-item" onclick="openDetailModal('sampah')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag mid">Kawasan Warga</span>
             </div>
-            <h3>Pembakaran Sampah Terbuka</h3>
-            <p>Membakar sampah plastik melepaskan zat dioksin yang dapat terhirup dan tersimpan dalam jaringan paru-paru.</p>
+            <h2>Pembakaran Sampah Terbuka</h2>
+            <p>Membakar sampah plastik melepaskan zat dioksin yang dapat terhirup dan mengendap dalam jaringan paru-paru.</p>
             <div class="card-item-cue">
               <span>Rekomendasi tindakan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
 
-          <div class="card-item" onclick="openDetailModal('kendaraan')">
+          <button type="button" class="card-item" onclick="openDetailModal('kendaraan')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="car" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag good">Jalur Lalu Lintas</span>
             </div>
-            <h3>Emisi Gas Kendaraan</h3>
-            <p>Gas buang mesin motor dan mobil menyumbang peningkatan konsentrasi gas karbon monoksida di sekitar gerbang sekolah.</p>
+            <h2>Emisi Gas Kendaraan</h2>
+            <p>Gas buang mesin bermotor menyumbang peningkatan konsentrasi karbon monoksida di area parkir dan gerbang masuk.</p>
             <div class="card-item-cue">
               <span>Rekomendasi tindakan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
 
-          <div class="card-item" onclick="openDetailModal('lahan')">
+          <button type="button" class="card-item" onclick="openDetailModal('lahan')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="trees" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag bad">Lahan Terbuka</span>
             </div>
-            <h3>Kebakaran Lahan dan Hutan</h3>
-            <p>Menghasilkan kabut aerosol partikulat luas yang dapat menurunkan jarak pandang dan ketersediaan udara bersih.</p>
+            <h2>Kebakaran Lahan dan Hutan</h2>
+            <p>Menghasilkan kabut aerosol partikulat luas yang menurunkan jarak pandang dan ketersediaan udara bersih.</p>
             <div class="card-item-cue">
               <span>Rekomendasi tindakan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         4. EFEK TUBUH SECTION
+         5. EFEK TUBUH SECTION
          ========================================================================= -->
     <section id="dampak" class="section-view">
       <div class="content-card">
         <div class="card-top">
           <div class="card-top-info">
-            <h2>Dampak Terhadap Kesehatan</h2>
-            <p>Respons fisiologis tubuh terhadap paparan partikel polusi dan tindakan pertolongan pertama</p>
+            <h1>
+              <span class="mhs-only">Dampak Fisiologis Terhadap Kesehatan</span>
+              <span class="anak-only">🩺 Efek Asap Kotor untuk Tubuh Kita</span>
+            </h1>
+            <p>
+              <span class="mhs-only">Respons biologis tubuh terhadap paparan partikel polutan dan langkah mitigasi awal.</span>
+              <span class="anak-only">Pelajari apa yang terjadi pada tubuh saat menghirup asap dan cara menolongnya!</span>
+            </p>
           </div>
         </div>
 
         <div class="cards-grid">
-          <div class="card-item" onclick="openDetailModal('tenggorokan')">
+          <button type="button" class="card-item" onclick="openDetailModal('tenggorokan')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="activity" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag mid">Saluran Atas</span>
             </div>
-            <h3>Iritasi Tenggorokan</h3>
-            <p>Tenggorokan kering dan batuk refleks akibat partikel debu halus menempel pada lapisan lendir saluran napas.</p>
+            <h2>Iritasi Tenggorokan</h2>
+            <p>Tenggorokan kering dan batuk refleks akibat partikel debu halus menempel pada lapisan mukosa saluran napas.</p>
             <div class="card-item-cue">
               <span>Langkah penanganan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
 
-          <div class="card-item" onclick="openDetailModal('paruparu')">
+          <button type="button" class="card-item" onclick="openDetailModal('paruparu')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="heart-pulse" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag bad">Saluran Paru</span>
             </div>
-            <h3>Sesak Napas</h3>
-            <p>Penurunan pasokan oksigen bersih dan gas CO yang mengikat hemoglobin menyebabkan rasa berat pada rongga dada.</p>
+            <h2>Sesak Napas</h2>
+            <p>Penurunan pasokan oksigen dan gas CO yang mengikat hemoglobin menyebabkan rasa berat pada rongga dada.</p>
             <div class="card-item-cue">
               <span>Langkah penanganan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
 
-          <div class="card-item" onclick="openDetailModal('mata')">
+          <button type="button" class="card-item" onclick="openDetailModal('mata')">
             <div class="card-item-header">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
               </div>
               <span class="level-tag good">Penglihatan</span>
             </div>
-            <h3>Iritasi Mata</h3>
+            <h2>Iritasi Mata</h2>
             <p>Zat asam pada kabut asap mengiritasi lapisan air mata sehingga menyebabkan mata merah dan berair.</p>
             <div class="card-item-cue">
               <span>Langkah penanganan</span>
-              <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              <i data-lucide="arrow-right" style="width: 14px; height: 14px;" aria-hidden="true"></i>
             </div>
-          </div>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         5. GAME ARCADE SECTION (Clean Interactive Simulation)
+         6. SIMULASI / GAME INTERAKTIF SECTION
          ========================================================================= -->
     <section id="game" class="section-view">
       <div class="content-card">
         <div class="card-top">
           <div class="card-top-info">
-            <h2>Simulasi Interaktif</h2>
-            <p>Edukasi penangkapan partikel udara bersih dan pencegahan polutan</p>
+            <h1>
+              <span class="mhs-only">Simulasi Mitigasi Partikel Udara</span>
+              <span class="anak-only">🎮 Game Seru Pahlawan Udara Bersih</span>
+            </h1>
+            <p>
+              <span class="mhs-only">Latihan interaktif pemilahan udara bersih dan pencegahan paparan polutan dalam 45 detik.</span>
+              <span class="anak-only">Tangkap benda sehat dan hindari asap kotor dalam 45 detik!</span>
+            </p>
           </div>
-          <button class="hud-btn" onclick="exitGameToMonitoring()" style="height: 28px; padding: 0 10px;">
-            <i data-lucide="arrow-left" style="width: 13px; height: 13px;"></i>
-            <span>Monitoring</span>
+          <button type="button" class="hud-btn" onclick="exitGameToMonitoring()">
+            <i data-lucide="arrow-left" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+            <span>Kembali ke Pantauan</span>
           </button>
         </div>
 
         <!-- Arcade Menu Screen -->
         <div id="screen-menu" class="arcade-panel">
-          <div class="arcade-icon">
+          <div class="arcade-icon" aria-hidden="true">
             <i data-lucide="compass" style="width: 24px; height: 24px;"></i>
           </div>
-          <h2>🎮 Petualangan Pahlawan Udara Bersih</h2>
+          <h2>
+            <span class="mhs-only">Simulasi Pemilahan Udara &amp; Polutan</span>
+            <span class="anak-only">🎮 Petualangan Pahlawan Udara Bersih</span>
+          </h2>
           <p class="arcade-desc">
-            Kumpulkan skor setinggi-tingginya dalam 45 detik! Jaga combo streak, manfaatkan filter kilat, dan hindari partikel polutan berbahaya.
+            <span class="mhs-only">Kumpulkan poin sebanyak mungkin dalam 45 detik dengan memilih elemen udara bersih, menjaga streak, dan menghindari polutan toksik.</span>
+            <span class="anak-only">Kumpulkan skor setinggi-tingginya dalam 45 detik! Jaga combo streak, manfaatkan filter kilat, dan hindari partikel polutan berbahaya.</span>
           </p>
 
           <div class="highscore-pill">
-            <span>🏆</span>
+            <span class="anak-only" aria-hidden="true">🏆</span>
             <span>Skor Tertinggi:</span>
             <b class="mono" id="menuHighScore">0 Poin</b>
           </div>
@@ -528,44 +753,59 @@
           <div class="arcade-instructions">
             <div class="instruction-block">
               <div class="instruction-emojis">
-                <span>🌳</span><span>😷</span><span>☁️</span><span>🍃</span><span>💧</span>
+                <span class="anak-only">🌳 😷 ☁️ 🍃 💧</span>
+                <span class="mhs-only">
+                  <span class="token-tag good">O₂</span>
+                  <span class="token-tag good">H₂O</span>
+                  <span class="token-tag good">VEG</span>
+                </span>
               </div>
-              <h4>Partikel Sehat (+Poin)</h4>
+              <h3>Elemen Sehat (+Poin)</h3>
               <p>
-                Tangkap berturut-turut untuk <b>Combo Multiplier (x2, x3, x4)</b>. Jika terlewat jatuh ke bawah: <b>-3 poin</b> & combo reset.
+                Tangkap berturut-turut untuk <b>Combo Multiplier (x2, x3, x4)</b>. Jika terlewat: <b>-3 poin</b> dan combo reset.
               </p>
             </div>
 
             <div class="instruction-block">
               <div class="instruction-emojis">
-                <span>🏭</span><span>🚗</span><span>🗑️</span><span>💨</span><span>☣️</span>
+                <span class="anak-only">🏭 🚗 🗑️ 💨 ☣️</span>
+                <span class="mhs-only">
+                  <span class="token-tag bad">CO</span>
+                  <span class="token-tag bad">PM2.5</span>
+                  <span class="token-tag bad">TOX</span>
+                </span>
               </div>
-              <h4>Polutan & Bahaya (-❤️)</h4>
+              <h3>Polutan &amp; Bahaya</h3>
               <p>
-                Hindari asap industri dan emisi (-1❤️). Waspadai limbah toksik berbahaya ☣️ (-2❤️)!
+                Hindari emisi industri dan gas buang (-1 nyawa). Waspadai limbah toksik (-2 nyawa).
               </p>
             </div>
 
             <div class="instruction-block">
               <div class="instruction-emojis">
-                <span>🛡️</span><span>⚡</span>
+                <span class="anak-only">🛡️ ⚡</span>
+                <span class="mhs-only">
+                  <span class="token-tag power">SHIELD</span>
+                  <span class="token-tag power">PURGE</span>
+                </span>
               </div>
-              <h4>Power-Up Khusus</h4>
+              <h3>Bantuan Khusus</h3>
               <p>
-                🛡️ <b>Perisai:</b> Menahan 1 serangan polutan.<br>
-                ⚡ <b>Filter Kilat:</b> Membersihkan semua polutan di layar (+15 poin)!
+                <b>Perisai:</b> Menahan 1 paparan polutan.<br />
+                <b>Filter Kilat:</b> Membersihkan seluruh polutan aktif (+15 poin).
               </p>
             </div>
           </div>
 
-          <div style="display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap;">
-            <button class="primary-btn" onclick="startSimulation()">
-              <i data-lucide="play" style="width: 15px; height: 15px;"></i>
-              <span>🚀 Mulai Petualangan (45 Detik)!</span>
+          <div style="display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; width: 100%;">
+            <button type="button" class="primary-btn" onclick="startSimulation()">
+              <i data-lucide="play" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+              <span class="mhs-only">Mulai Simulasi (45 Detik)</span>
+              <span class="anak-only">🚀 Mulai Petualangan (45 Detik)!</span>
             </button>
-            <button class="primary-btn" style="background-color: var(--surface-raised); color: var(--text-secondary); border: 1px solid var(--border-hairline);" onclick="exitGameToMonitoring()">
-              <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
-              <span>Kembali ke Monitoring</span>
+            <button type="button" class="secondary-btn" onclick="exitGameToMonitoring()">
+              <i data-lucide="arrow-left" style="width: 14px; height: 14px;" aria-hidden="true"></i>
+              <span>Kembali ke Pemantauan</span>
             </button>
           </div>
         </div>
@@ -573,150 +813,149 @@
         <!-- Arcade Playfield Screen -->
         <div id="screen-gameplay" style="display: none; flex-direction: column; align-items: center;">
           <div class="arcade-hud">
-            <!-- HUD Row 1: Primary Metrics & Control -->
             <div class="hud-row">
               <div class="hud-stat-group">
-                <div class="hud-pill" title="Sisa Batas Kesempatan">
-                  <span>❤️</span>
-                  <span id="lives-display">❤️❤️❤️</span>
+                <div class="hud-pill" title="Sisa Kesempatan">
+                  <span class="mhs-only">Nyawa:</span>
+                  <span class="anak-only" aria-hidden="true">❤️</span>
+                  <span id="lives-display" class="mono">3/3</span>
                 </div>
                 <div class="hud-pill" title="Skor Saat Ini">
                   <span>Skor:</span>
                   <b class="mono" id="score-display">0</b>
                 </div>
                 <div class="hud-pill timer-pill" id="timerPill" title="Sisa Waktu">
-                  <span>⏱️</span>
-                  <span id="time-display">00:45</span>
+                  <span class="mhs-only">Waktu:</span>
+                  <span class="anak-only" aria-hidden="true">⏱️</span>
+                  <span id="time-display" class="mono">00:45</span>
                 </div>
                 <div class="hud-pill" title="Skor Tertinggi">
-                  <span>🏆</span>
-                  <span class="mono" id="hudHighScore" style="font-weight: 600;">0</span>
+                  <span class="mhs-only">Rekor:</span>
+                  <span class="anak-only" aria-hidden="true">🏆</span>
+                  <span class="mono" id="hudHighScore" style="font-weight: 700;">0</span>
                 </div>
               </div>
 
-              <div class="hud-actions">
-                <button class="hud-btn" onclick="togglePauseSimulation()" id="pauseBtn" title="Jeda atau Lanjutkan">
-                  <span id="pauseBtnText">⏸️ Jeda</span>
+              <div class="hud-actions" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="hud-btn" onclick="togglePauseSimulation()" id="pauseBtn" title="Jeda atau Lanjutkan">
+                  <span id="pauseBtnText">Jeda</span>
                 </button>
-                <button class="hud-btn" onclick="startSimulation()" title="Ulangi dari Awal">
-                  <i data-lucide="rotate-ccw" style="width: 12px; height: 12px;"></i>
+                <button type="button" class="hud-btn" onclick="startSimulation()" title="Ulangi dari Awal">
+                  <i data-lucide="rotate-ccw" style="width: 12px; height: 12px;" aria-hidden="true"></i>
                   <span>Ulang</span>
                 </button>
-                <button class="hud-btn" onclick="exitGameToMonitoring()" title="Keluar ke Monitoring">
-                  <i data-lucide="log-out" style="width: 12px; height: 12px;"></i>
+                <button type="button" class="hud-btn" onclick="exitGameToMonitoring()" title="Keluar ke Pemantauan">
+                  <i data-lucide="log-out" style="width: 12px; height: 12px;" aria-hidden="true"></i>
                   <span>Keluar</span>
                 </button>
               </div>
             </div>
 
-            <!-- HUD Row 2: Dynamic Wave Level & Modifiers -->
-            <div class="hud-row" style="padding-top: 4px; border-top: 1px solid var(--border-hairline);">
+            <div class="hud-row" style="padding-top: 6px; border-top: 1px solid var(--border-hairline);">
               <div class="hud-stat-group">
                 <span class="level-badge" id="levelDisplay">LEVEL 1: UDARA PAGI</span>
-                <span class="combo-pill" id="comboBadge">COMBO x2 🔥</span>
-                <span class="shield-pill" id="shieldBadge">🛡️ SHIELD AKTIF</span>
+                <span class="combo-pill" id="comboBadge">COMBO 2x</span>
+                <span class="shield-pill" id="shieldBadge">PERISAI AKTIF</span>
               </div>
-              <div style="font-size: 11px; color: var(--text-muted);">
+              <div style="font-size: 12px; color: var(--text-muted);">
                 Streak: <b id="streakDisplay" class="mono" style="color: var(--text-primary);">0</b>
               </div>
             </div>
           </div>
 
           <div id="arcade-board" class="arcade-canvas">
-            <!-- Overlay Jeda / Pause -->
             <div class="pause-overlay" id="pauseOverlay">
-              <span style="font-size: 32px;">⏸️</span>
-              <span style="font-size: 14px; font-weight: 600;">Simulasi Dijeda</span>
-              <div style="display: flex; gap: 8px; margin-top: 4px;">
-                <button class="primary-btn" style="height: 32px; padding: 0 14px; font-size: 12px;" onclick="resumeSimulation()">Lanjutkan</button>
-                <button class="primary-btn" style="height: 32px; padding: 0 14px; font-size: 12px; background-color: var(--surface-card); color: var(--text-primary); border: 1px solid var(--border-hairline);" onclick="exitGameToMonitoring()">Keluar ke Monitoring</button>
+              <span style="font-size: 16px; font-weight: 700;">Simulasi Dijeda</span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                <button type="button" class="primary-btn" onclick="resumeSimulation()">Lanjutkan</button>
+                <button type="button" class="secondary-btn" onclick="exitGameToMonitoring()">Keluar</button>
               </div>
             </div>
           </div>
 
-          <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
-            Sentuh emoji sehat sebelum menyentuh batas bawah. Hindari polutan dan limbah!
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px; text-align: center;">
+            Klik atau ketuk elemen sehat sebelum jatuh ke batas bawah. Hindari partikel polutan.
           </p>
         </div>
 
         <!-- Result Screen (Waktu 45 Detik Selesai) -->
         <div id="screen-win" style="display: none; text-align: center; padding: 24px 0;">
-          <div id="result-icon" style="font-size: 44px; margin-bottom: 8px;">⏱️</div>
-          <h3 id="result-title" style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">
-            Waktu 45 Detik Selesai!
-          </h3>
-          <div id="win-stars" style="font-size: 22px; margin: 6px 0 10px;">⭐⭐⭐</div>
-          <p id="result-subtitle" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
-            Sesi simulasi selesai! Berikut ringkasan pencapaian skor kamu:
+          <div id="result-icon" class="anak-only" style="font-size: 40px; margin-bottom: 8px;">⏱️</div>
+          <h2 id="result-title" style="font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
+            Waktu 45 Detik Selesai
+          </h2>
+          <div id="win-stars" class="anak-only" style="font-size: 22px; margin: 6px 0 10px;">⭐⭐⭐</div>
+          <p id="result-subtitle" style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 14px;">
+            Sesi simulasi selesai. Ringkasan pencapaian skor Anda:
           </p>
 
-          <div id="new-record-banner" style="display: none; background: var(--status-good-bg); border: 1px solid var(--status-good-border); color: var(--status-good); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; margin: 0 auto 12px; max-width: 320px;">
-            🎉 REKOR SKOR TERTINGGI BARU!
+          <div id="new-record-banner" style="display: none; background: var(--status-good-bg); border: 1px solid var(--status-good-border); color: var(--status-good); font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 8px; margin: 0 auto 12px; max-width: 340px;">
+            Rekor Skor Tertinggi Baru
           </div>
 
           <div class="arcade-hud" style="max-width: 340px; margin: 0 auto 16px; text-align: left;">
             <div class="hud-row">
-              <span style="font-size: 12px; color: var(--text-secondary);">Skor Akhir:</span>
+              <span style="font-size: 12.5px; color: var(--text-secondary);">Skor Akhir:</span>
               <b class="mono" id="win-score" style="color: var(--text-primary); font-size: 16px;">0 Poin</b>
             </div>
             <div class="hud-row">
-              <span style="font-size: 12px; color: var(--text-secondary);">Skor Tertinggi:</span>
+              <span style="font-size: 12.5px; color: var(--text-secondary);">Skor Tertinggi:</span>
               <b class="mono" id="win-highscore" style="color: var(--accent);">0 Poin</b>
             </div>
             <div class="hud-row">
-              <span style="font-size: 12px; color: var(--text-secondary);">Max Combo Streak:</span>
+              <span style="font-size: 12.5px; color: var(--text-secondary);">Max Combo Streak:</span>
               <b class="mono" id="win-combo" style="color: var(--text-primary);">0x</b>
             </div>
             <div class="hud-row">
-              <span style="font-size: 12px; color: var(--text-secondary);">Sisa Batas Kesempatan:</span>
-              <span id="win-lives">❤️❤️❤️</span>
+              <span style="font-size: 12.5px; color: var(--text-secondary);">Sisa Kesempatan:</span>
+              <span id="win-lives" class="mono">3/3</span>
             </div>
           </div>
-          <div style="display: flex; gap: 8px; justify-content: center;">
-            <button class="primary-btn" onclick="startSimulation()">
-              <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
+          <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="primary-btn" onclick="startSimulation()">
+              <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;" aria-hidden="true"></i>
               <span>Main Lagi</span>
             </button>
-            <button class="primary-btn" style="background-color: var(--surface-raised); color: var(--text-secondary); border: 1px solid var(--border-hairline);" onclick="exitGameToMonitoring()">
+            <button type="button" class="secondary-btn" onclick="exitGameToMonitoring()">
               <span>Selesai</span>
             </button>
           </div>
         </div>
 
-        <!-- Game Over Screen (Kesempatan Habis) -->
+        <!-- Game Over Screen -->
         <div id="screen-gameover" style="display: none; text-align: center; padding: 24px 0;">
-          <div id="gameover-icon" style="font-size: 44px; margin-bottom: 8px;">🌧️</div>
-          <h3 id="gameover-title" style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">
-            Batas Kesempatan Habis!
-          </h3>
-          <p id="gameover-desc" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+          <div id="gameover-icon" class="anak-only" style="font-size: 40px; margin-bottom: 8px;">🌧️</div>
+          <h2 id="gameover-title" style="font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
+            Batas Kesempatan Habis
+          </h2>
+          <p id="gameover-desc" style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 14px;">
             Terlalu banyak partikel polutan yang mengenai instrumen sensor.
           </p>
 
-          <div id="gameover-record-banner" style="display: none; background: var(--status-good-bg); border: 1px solid var(--status-good-border); color: var(--status-good); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; margin: 0 auto 12px; max-width: 320px;">
-            🎉 REKOR SKOR TERTINGGI BARU!
+          <div id="gameover-record-banner" style="display: none; background: var(--status-good-bg); border: 1px solid var(--status-good-border); color: var(--status-good); font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 8px; margin: 0 auto 12px; max-width: 340px;">
+            Rekor Skor Tertinggi Baru
           </div>
 
           <div class="arcade-hud" style="max-width: 340px; margin: 0 auto 16px; text-align: left;">
             <div class="hud-row">
-              <span style="font-size: 12px; color: var(--text-secondary);">Skor Diperoleh:</span>
+              <span style="font-size: 12.5px; color: var(--text-secondary);">Skor Diperoleh:</span>
               <b class="mono" id="final-score-over" style="color: var(--text-primary); font-size: 16px;">0 Poin</b>
             </div>
             <div class="hud-row">
-              <span style="font-size: 12px; color: var(--text-secondary);">Skor Tertinggi:</span>
+              <span style="font-size: 12.5px; color: var(--text-secondary);">Skor Tertinggi:</span>
               <b class="mono" id="over-highscore" style="color: var(--accent);">0 Poin</b>
             </div>
             <div class="hud-row">
-              <span style="font-size: 12px; color: var(--text-secondary);">Max Combo Streak:</span>
+              <span style="font-size: 12.5px; color: var(--text-secondary);">Max Combo Streak:</span>
               <b class="mono" id="over-combo" style="color: var(--text-primary);">0x</b>
             </div>
           </div>
-          <div style="display: flex; gap: 8px; justify-content: center;">
-            <button class="primary-btn" onclick="startSimulation()">
-              <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i>
+          <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="primary-btn" onclick="startSimulation()">
+              <i data-lucide="refresh-cw" style="width: 14px; height: 14px;" aria-hidden="true"></i>
               <span>Coba Lagi</span>
             </button>
-            <button class="primary-btn" style="background-color: var(--surface-raised); color: var(--text-secondary); border: 1px solid var(--border-hairline);" onclick="exitGameToMonitoring()">
+            <button type="button" class="secondary-btn" onclick="exitGameToMonitoring()">
               <span>Kembali</span>
             </button>
           </div>
@@ -726,73 +965,113 @@
   </main>
 
   <!-- Modal Sheet Detail -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeDetailModal(event)">
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeDetailModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <div class="modal-icon-badge" id="modalIcon">
+        <div class="modal-icon-badge" id="modalIcon" aria-hidden="true">
           <i data-lucide="info" style="width: 18px; height: 18px;"></i>
         </div>
-        <h3 id="modalTitle">Informasi Polutan</h3>
+        <h2 id="modalTitle">Informasi Polutan</h2>
       </div>
       <div class="modal-content" id="modalContent">
         Keterangan detail akan dimuat di sini.
       </div>
-      <button class="modal-btn" onclick="closeDetailModal()">
+      <button type="button" class="modal-btn" id="modalCloseBtn" onclick="closeDetailModal()">
         Tutup
       </button>
     </div>
   </div>
 
   <!-- Discreet Toast -->
-  <div class="discreet-toast" id="discreetToast">
+  <div class="discreet-toast" id="discreetToast" role="status" aria-live="polite">
     <span id="toastText">Pengaturan disimpan</span>
   </div>
 
   <footer class="app-footer">
-    <p>Sahabat Udara Bersih · Sistem Telemetri Kualitas Udara Sekolah Berbasis ESP32</p>
+    <p>Sahabat Udara Bersih: Sistem Telemetri Kualitas Udara Berbasis ESP32</p>
   </footer>
 
   <!-- =========================================================================
        JavaScript Logic
        ========================================================================= -->
   <script>
-    // Inisialisasi ikon Lucide
-    lucide.createIcons();
+    // 1. Theme & Audience Controllers
+    let currentAudience = "mahasiswa";
+    let currentColorTheme = "light";
+    let isSimulationMode = false;
+    let lastLiveReading = null;
+    let lastShownReading = null;
+    let lastModalTrigger = null;
 
-    // 1. Theme Controller
-    let currentTheme = "light";
-    let currentSensorLevel = "good";
-
-    function setAppTheme(theme) {
-      currentTheme = theme;
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("sub_app_theme", theme);
-
-      const btnLight = document.getElementById("btnThemeLight");
-      const btnDark = document.getElementById("btnThemeDark");
-
-      if (btnLight && btnDark) {
-        if (theme === "dark") {
-          btnDark.classList.add("active");
-          btnLight.classList.remove("active");
-        } else {
-          btnLight.classList.add("active");
-          btnDark.classList.remove("active");
-        }
+    function refreshLucideIcons() {
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
       }
-      playSimpleFeedback();
     }
 
-    function initTheme() {
-      const saved = localStorage.getItem("sub_app_theme");
-      if (saved === "dark" || saved === "light") {
-        setAppTheme(saved);
+    function setAudienceTheme(audience) {
+      currentAudience = audience === "anak" ? "anak" : "mahasiswa";
+      document.documentElement.setAttribute("data-audience", currentAudience);
+      localStorage.setItem("sub_app_audience", currentAudience);
+
+      const btnMhs = document.getElementById("btnAudienceMahasiswa");
+      const btnAnak = document.getElementById("btnAudienceAnak");
+      if (btnMhs && btnAnak) {
+        const isMhs = currentAudience === "mahasiswa";
+        btnMhs.classList.toggle("active", isMhs);
+        btnMhs.setAttribute("aria-checked", isMhs ? "true" : "false");
+        btnAnak.classList.toggle("active", !isMhs);
+        btnAnak.setAttribute("aria-checked", !isMhs ? "true" : "false");
+      }
+
+      if (lastShownReading) {
+        updateTelemetryDisplay(
+          lastShownReading.co2,
+          lastShownReading.co,
+          lastShownReading.temp,
+          lastShownReading.humidity,
+          lastShownReading.source
+        );
+      }
+
+      updateHUD();
+      refreshLucideIcons();
+    }
+
+    function setAppTheme(theme) {
+      currentColorTheme = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", currentColorTheme);
+      localStorage.setItem("sub_app_theme", currentColorTheme);
+
+      const iconWrap = document.getElementById("colorModeIcon");
+      const labelEl = document.getElementById("colorModeLabel");
+      if (iconWrap) {
+        iconWrap.innerHTML = currentColorTheme === "dark"
+          ? '<i data-lucide="sun" style="width: 16px; height: 16px;"></i>'
+          : '<i data-lucide="moon" style="width: 16px; height: 16px;"></i>';
+      }
+      if (labelEl) {
+        labelEl.textContent = currentColorTheme === "dark" ? "Terang" : "Malam";
+      }
+      refreshLucideIcons();
+    }
+
+    function toggleColorMode() {
+      setAppTheme(currentColorTheme === "dark" ? "light" : "dark");
+    }
+
+    function initPreferences() {
+      const savedAudience = localStorage.getItem("sub_app_audience");
+      setAudienceTheme(savedAudience === "anak" ? "anak" : "mahasiswa");
+
+      const savedTheme = localStorage.getItem("sub_app_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        setAppTheme(savedTheme);
       } else {
         const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         setAppTheme(prefersDark ? "dark" : "light");
       }
     }
-    initTheme();
 
     // 2. Navigation Tab Switcher
     function switchTab(tabId, event) {
@@ -802,26 +1081,26 @@
       const target = document.getElementById(tabId);
       if (target) {
         target.classList.add("active");
-        if (typeof lucide !== "undefined") lucide.createIcons();
+        refreshLucideIcons();
       }
 
       if (event && event.currentTarget) {
         event.currentTarget.classList.add("active");
       } else {
-        const matchingBtn = document.querySelector(`.nav-link[onclick*="'${tabId}'"]`);
+        const matchingBtn = document.querySelector(`.nav-link[data-tab="${tabId}"]`);
         if (matchingBtn) matchingBtn.classList.add("active");
       }
 
       const nav = document.getElementById("appNav");
-      if (nav.classList.contains("mobile-open")) nav.classList.remove("mobile-open");
+      const menuBtn = document.getElementById("mobileMenuBtn");
+      if (nav && nav.classList.contains("mobile-open")) {
+        nav.classList.remove("mobile-open");
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      }
 
-      // Menangani status game saat pindah tab agar tidak stuck/freeze
       if (tabId !== "game") {
-        if (simActive) {
-          pauseSimulation();
-        }
+        if (simActive) pauseSimulation();
       } else {
-        // Jika kembali ke tab game dan sebelumnya di layar gameplay
         const gameplayScreen = document.getElementById("screen-gameplay");
         if (gameplayScreen && gameplayScreen.style.display === "flex") {
           if (!simActive && simLives > 0 && simTimeLeft > 0) {
@@ -832,70 +1111,84 @@
     }
 
     function toggleMobileMenu() {
-      document.getElementById("appNav").classList.toggle("mobile-open");
+      const nav = document.getElementById("appNav");
+      const menuBtn = document.getElementById("mobileMenuBtn");
+      if (!nav) return;
+      const isOpen = nav.classList.toggle("mobile-open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
 
     // 3. Educational Modal Data & Handler
     const modalData = {
       standar_co2: {
-        icon: "shield-check",
+        icon: "wind",
         title: "Standar Karbon Dioksida (CO₂)",
         desc: "Kadar karbon dioksida (CO₂) dalam ruangan yang normal umumnya berkisar antara <strong>400 hingga 1.000 ppm</strong> (parts per million).<br><br>" +
-          "• <strong>400 – 800 ppm:</strong> Kualitas udara sangat baik dan segar (ventilasi/sirkulasi udara berfungsi optimal).<br>" +
-          "• <strong>801 – 1.000 ppm:</strong> Batas normal, mulai ada penumpukan CO₂ ringan dari napas penghuni.<br>" +
-          "• <strong>1.001 – 2.000 ppm:</strong> Kualitas udara mulai buruk, dapat menyebabkan rasa kantuk, kurang fokus, dan konsentrasi menurun.<br>" +
-          "• <strong>2.001 – 5.000 ppm:</strong> Kualitas udara buruk, berpotensi memicu sakit kepala, pusing, dan gejala Sick Building Syndrome.<br>" +
-          "• <strong>Di atas 5.000 ppm:</strong> Kondisi berbahaya, memerlukan tindakan ventilasi atau pengosongan ruangan segera."
+          "• <strong>400 - 800 ppm:</strong> Kualitas udara sangat baik dan segar (ventilasi berfungsi optimal).<br>" +
+          "• <strong>801 - 1.000 ppm:</strong> Batas normal; mulai ada penumpukan CO₂ ringan dari napas penghuni.<br>" +
+          "• <strong>1.001 - 2.000 ppm:</strong> Kualitas udara menurun; dapat menyebabkan rasa kantuk dan konsentrasi berkurang.<br>" +
+          "• <strong>2.001 - 5.000 ppm:</strong> Kualitas udara buruk; berpotensi memicu sakit kepala, pusing, dan gejala Sick Building Syndrome.<br>" +
+          "• <strong>Di atas 5.000 ppm:</strong> Kondisi berbahaya; memerlukan ventilasi penuh atau pengosongan ruangan segera."
       },
       standar_co: {
         icon: "alert-triangle",
         title: "Standar Karbon Monoksida (CO)",
         desc: "Kadar karbon monoksida (CO) di dalam ruangan yang aman dan normal berkisar antara <strong>0 hingga 9 ppm</strong>.<br><br>" +
-          "• <strong>0 – 9 ppm:</strong> Kualitas udara sangat baik dan aman (kadar CO normal lingkungan).<br>" +
-          "• <strong>10 – 35 ppm:</strong> Batas paparan sedang, berisiko bagi individu sensitif (anak-anak, lansia, penderita asma) jika terpapar lama.<br>" +
-          "• <strong>36 – 100 ppm:</strong> Kualitas udara buruk, dapat memicu sakit kepala ringan, pusing, mual, dan lelah (setelah paparan 1–2 jam).<br>" +
-          "• <strong>101 – 400 ppm:</strong> Kualitas udara sangat berbahaya, memicu sakit kepala berat, pusing parah, dan bingung (paparan &gt;30 menit).<br>" +
-          "• <strong>Di atas 400 ppm:</strong> Kondisi darurat dan fatal, berisiko tinggi menyebabkan kehilangan kesadaran hingga ancaman jiwa."
+          "• <strong>0 - 9 ppm:</strong> Kualitas udara aman dan normal.<br>" +
+          "• <strong>10 - 35 ppm:</strong> Batas paparan sedang; berisiko bagi anak-anak, lansia, dan penderita asma jika terpapar lama.<br>" +
+          "• <strong>36 - 100 ppm:</strong> Kualitas udara buruk; memicu sakit kepala, pusing, mual, dan lelah setelah paparan 1-2 jam.<br>" +
+          "• <strong>101 - 400 ppm:</strong> Sangat berbahaya; memicu pusing parah dan disorientasi pada paparan &gt;30 menit.<br>" +
+          "• <strong>Di atas 400 ppm:</strong> Kondisi darurat fatal."
+      },
+      standar_humidity: {
+        icon: "droplets",
+        title: "Standar Kelembapan Udara (Humidity)",
+        desc: "Kelembapan udara relatif (RH) yang ideal untuk kenyamanan termal dan kesehatan saluran napas berkisar antara <strong>40% hingga 60%</strong>.<br><br>" +
+          "• <strong>Di bawah 30%:</strong> Terlalu kering; berisiko menyebabkan tenggorokan kering dan iritasi mata.<br>" +
+          "• <strong>30% - 39%:</strong> Agak kering; masih wajar pada ruang ber-AC.<br>" +
+          "• <strong>40% - 60%:</strong> Ideal dan nyaman; menekan pertumbuhan jamur dan bakteri.<br>" +
+          "• <strong>61% - 70%:</strong> Agak lembap; udara mulai terasa gerah dan butuh sirkulasi tambahan.<br>" +
+          "• <strong>Di atas 70%:</strong> Terlalu lembap; memicu pertumbuhan jamur, tungau, dan memperberat rasa pengap."
       },
       putih: {
         icon: "cloud",
         title: "Asap Putih Tipis",
-        desc: "Dominan berupa uap air atau partikel ringan dari sisa pembakaran biomassa kering. Tidak pekat dan cepat terurai di ruang terbuka.<br><br><strong>Rekomendasi:</strong> Pastikan ventilasi udara ruang kelas tetap terbuka agar sirkulasi udara segar terjaga."
+        desc: "Dominan berupa uap air atau partikel ringan dari sisa pembakaran biomassa kering. Tidak pekat dan cepat terurai di ruang terbuka.<br><br><strong>Rekomendasi:</strong> Pastikan ventilasi ruangan tetap terbuka agar sirkulasi udara segar terjaga."
       },
       abu: {
         icon: "wind",
         title: "Asap Abu-abu Kabut",
-        desc: "Menandakan pembakaran tidak sempurna yang menghasilkan jelaga karbon dan partikulat halus. Dapat memicu batuk ringan pada siswa sensitif.<br><br><strong>Rekomendasi:</strong> Disarankan menggunakan masker pelindung saat melintasi area sumber asap."
+        desc: "Menandakan pembakaran tidak sempurna yang menghasilkan jelaga karbon dan partikulat halus. Dapat memicu batuk ringan pada individu sensitif.<br><br><strong>Rekomendasi:</strong> Gunakan masker pelindung saat melintasi area sumber asap."
       },
       hitam: {
         icon: "flame",
         title: "Asap Hitam Pekat",
-        desc: "Mengandung konsentrasi hidrokarbon, gas sulfur, dan senyawa dioksin dari pembakaran sampah plastik atau bahan sintetis.<br><br><strong>Rekomendasi:</strong> Tutup jendela kelas, matikan ventilasi luar, dan gunakan masker berstandar N95 atau medis."
+        desc: "Mengandung konsentrasi hidrokarbon, gas sulfur, dan senyawa dioksin dari pembakaran sampah plastik atau bahan sintetis.<br><br><strong>Rekomendasi:</strong> Tutup jendela ruangan, matikan ventilasi luar, dan gunakan masker berstandar N95 atau medis."
       },
       sampah: {
         icon: "trash-2",
         title: "Pembakaran Sampah",
-        desc: "Pembakaran sampah domestik melepaskan senyawa karsinogenik yang dapat terhirup langsung oleh warga sekolah.<br><br><strong>Tindakan Edukasi:</strong> Galakkan pemilahan sampah organik untuk pupuk kompos dan daur ulang plastik."
+        desc: "Pembakaran sampah domestik melepaskan senyawa karsinogenik yang dapat terhirup langsung.<br><br><strong>Tindakan:</strong> Lakukan pemilahan sampah organik untuk kompos dan daur ulang plastik."
       },
       kendaraan: {
         icon: "car",
         title: "Emisi Kendaraan",
-        desc: "Gas buang mesin menyumbang karbon monoksida yang tidak berbau dan mengikat sel darah merah lebih cepat dibanding oksigen.<br><br><strong>Tindakan Edukasi:</strong> Matikan mesin kendaraan saat menunggu penjemputan di area sekolah."
+        desc: "Gas buang mesin menyumbang karbon monoksida yang tidak berbau dan mengikat hemoglobin lebih cepat dibanding oksigen.<br><br><strong>Tindakan:</strong> Matikan mesin kendaraan saat menunggu di area parkir atau gerbang."
       },
       lahan: {
         icon: "trees",
         title: "Kebakaran Lahan",
-        desc: "Pelepasan partikulat halus PM2.5 berskala masif yang mampu menembus saluran paru-paru terdalam.<br><br><strong>Tindakan Edukasi:</strong> Pantau indeks konsentrasi stasiun sensor dan kurangi olahraga luar saat indeks sedang tinggi."
+        desc: "Pelepasan partikulat halus PM2.5 berskala luas yang mampu menembus saluran paru-paru terdalam.<br><br><strong>Tindakan:</strong> Pantau indeks konsentrasi sensor dan kurangi aktivitas luar ruangan saat indeks tinggi."
       },
       tenggorokan: {
         icon: "activity",
         title: "Iritasi Tenggorokan",
-        desc: "Partikulat asap menempel pada dinding lendir saluran napas dan memicu refleks batuk kering.<br><br><strong>Penanganan:</strong> Minum air putih hangat dan istirahat sejenak di ruang berventilasi bersih."
+        desc: "Partikulat asap menempel pada dinding lendir saluran napas dan memicu refleks batuk kering.<br><br><strong>Penanganan:</strong> Minum air putih hangat dan beristirahat di ruang berventilasi bersih."
       },
       paruparu: {
         icon: "heart-pulse",
         title: "Sesak Napas",
-        desc: "Penyempitan bronkus akibat reaksi alergen atau inflamasi gas polutan.<br><br><strong>Penanganan:</strong> Istirahat dengan posisi duduk tegak, gunakan obat pereda bagi penderita asma, dan hubungi UKS sekolah."
+        desc: "Penyempitan bronkus akibat reaksi alergen atau inflamasi gas polutan.<br><br><strong>Penanganan:</strong> Duduk tegak, gunakan obat pereda bagi penderita asma, dan hubungi petugas kesehatan terdekat."
       },
       mata: {
         icon: "eye",
@@ -908,25 +1201,59 @@
       const item = modalData[key];
       if (!item) return;
 
+      lastModalTrigger = document.activeElement;
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalContent").innerHTML = item.desc;
       document.getElementById("modalIcon").innerHTML = `<i data-lucide="${item.icon}" style="width: 18px; height: 18px;"></i>`;
-      lucide.createIcons();
+      refreshLucideIcons();
 
-      document.getElementById("modalBackdrop").classList.add("active");
+      const backdrop = document.getElementById("modalBackdrop");
+      backdrop.classList.add("active");
+      const closeBtn = document.getElementById("modalCloseBtn");
+      if (closeBtn) closeBtn.focus();
     }
 
     function closeDetailModal(event) {
-      if (event && event.target !== document.getElementById("modalBackdrop") && !event.target.classList.contains("modal-btn")) {
+      const backdrop = document.getElementById("modalBackdrop");
+      if (event && event.target !== backdrop && event.target.id !== "modalCloseBtn") {
         return;
       }
-      document.getElementById("modalBackdrop").classList.remove("active");
+      backdrop.classList.remove("active");
+      if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+        lastModalTrigger.focus();
+      }
     }
 
-    // 4. Status Level & Simulation Controller (Sesuai Standar CO2 & CO)
-    
-    // --- FITUR RAMAH ANAK: Maskot Si Cero ---
-    function updateMascotMood(level, customTip) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const backdrop = document.getElementById("modalBackdrop");
+        if (backdrop && backdrop.classList.contains("active")) {
+          closeDetailModal();
+        }
+      }
+    });
+
+    // 4. Evaluasi Sensor (CO2, CO, Suhu, Humidity) & Pengaturan Tampilan Tema
+    function evaluateHumidity(hum) {
+      const val = Number(hum);
+      if (isNaN(val)) return { status: "mid", label: "Tidak Valid" };
+      if (val < 30) return { status: "mid", label: currentAudience === "anak" ? "Udara Kering" : "Terlalu Kering" };
+      if (val < 40) return { status: "good", label: currentAudience === "anak" ? "Cukup Nyaman" : "Agak Kering" };
+      if (val <= 60) return { status: "good", label: currentAudience === "anak" ? "Segar Ideal" : "Ideal" };
+      if (val <= 70) return { status: "mid", label: currentAudience === "anak" ? "Mulai Gerah" : "Agak Lembap" };
+      return { status: "bad", label: currentAudience === "anak" ? "Terlalu Lembap" : "Terlalu Lembap" };
+    }
+
+    function evaluateTemp(temp) {
+      const val = Number(temp);
+      if (isNaN(val)) return { status: "mid", label: "Sensor DHT11" };
+      if (val < 18) return { status: "mid", label: "Dingin" };
+      if (val <= 26) return { status: "good", label: "Ideal" };
+      if (val <= 30) return { status: "mid", label: "Hangat" };
+      return { status: "bad", label: "Panas" };
+    }
+
+    function updateMascotMood(level, humEval, humNum) {
       const mascot = document.getElementById("mascotCard");
       const avatar = document.getElementById("mascotAvatar");
       const tag = document.getElementById("mascotStatusTag");
@@ -940,252 +1267,271 @@
         mascot.classList.add("mascot-good");
         avatar.textContent = "☁️😄✨";
         tag.textContent = "🌟 Udara Segar Juara!";
-        speech.textContent = '"Hore! Udaranya sejuuuk dan segar sekali! Paru-paru kita sehat, belajar di kelas jadi makin fokus dan cerdas! 🎒🍃"';
-        if (tip) tip.innerHTML = customTip || "💡 <b>Tips Cero:</b> Udara bersih membuat konsentrasi belajar kita semakin hebat!";
+        speech.textContent = `"Hore! Udaranya sejuk dan segar sekali dengan kelembapan ${humNum.toFixed(1)}%! Paru-paru kita sehat, belajar di kelas jadi makin fokus! 🎒🍃"`;
+        if (tip) tip.innerHTML = "💡 <b>Tips Cero:</b> Udara bersih dan kelembapan ideal bikin konsentrasi belajar makin hebat!";
       } else if (level === "mid") {
         mascot.classList.add("mascot-mid");
         avatar.textContent = "☁️🥱💤";
-        tag.textContent = "🥱 Mulai Pengap & Ngantuk!";
-        speech.textContent = '"Hooaam... Ruangan mulai pengap nih! Konsentrasi belajar bisa berkurang dan mata jadi berat. Yuk buka jendela kelas! 🪟"';
-        if (tip) tip.innerHTML = customTip || "🪟 <b>Tips Cero:</b> Ayo buka jendela atau pintu kelas sekarang agar oksigen baru masuk!";
+        tag.textContent = "🥱 Mulai Pengap & Gerah!";
+        speech.textContent = `"Hooaam... Ruangan mulai terasa pengap (${humEval.label}, kelembapan ${humNum.toFixed(1)}%)! Yuk buka jendela kelas agar oksigen baru masuk! 🪟"`;
+        if (tip) tip.innerHTML = "🪟 <b>Tips Cero:</b> Ayo buka jendela atau pintu kelas sekarang agar udara segar berganti!";
       } else {
         mascot.classList.add("mascot-bad");
         avatar.textContent = "☁️😵‍💫😷";
         tag.textContent = "🚨 Bahaya Asap & Pengap!";
-        speech.textContent = '"Uhuk-uhuk! Awas, ada asap atau gas kotor berlebih! Paru-paru kita bisa sakit jika menghirupnya terlalu lama! 🏃💨"';
-        if (tip) tip.innerHTML = customTip || "😷 <b>Tips Cero:</b> Segera laporkan ke Bapak/Ibu Guru, buka semua jendela, atau pakai masker ya!";
+        speech.textContent = '"Uhuk-uhuk! Awas, ada asap atau kondisi udara tidak sehat! Paru-paru kita bisa terganggu jika terlalu lama di sini! 🏃💨"';
+        if (tip) tip.innerHTML = "😷 <b>Tips Cero:</b> Segera lapor ke Bapak/Ibu Guru, buka ventilasi, atau pakai masker ya!";
+      }
+    }
+
+    function updateAdvisoryPanel(level, co2, co, temp, hum, humEval) {
+      const card = document.getElementById("advisoryCard");
+      const badge = document.getElementById("advisoryBadge");
+      const summary = document.getElementById("advisorySummary");
+      const action = document.getElementById("advisoryAction");
+      if (!card || !badge || !summary || !action) return;
+
+      card.classList.remove("state-good", "state-mid", "state-bad");
+      card.classList.add(`state-${level}`);
+      badge.className = `advisory-badge ${level}`;
+
+      if (level === "good") {
+        badge.textContent = "Kondisi Optimal";
+        summary.textContent = `Konsentrasi CO₂ (${co2} ppm), CO (${co.toFixed(1)} ppm), suhu (${temp.toFixed(1)}°C), dan kelembapan (${hum.toFixed(1)}% RH, ${humEval.label}) berada dalam rentang nyaman untuk aktivitas perkuliahan.`;
+        action.innerHTML = "<b>Rekomendasi:</b> Pertahankan ventilasi ruangan agar pertukaran udara tetap stabil.";
+      } else if (level === "mid") {
+        badge.textContent = "Perlu Perhatian";
+        summary.textContent = `Terdeteksi penurunan kualitas udara atau kelembapan kurang ideal (CO₂ ${co2} ppm, CO ${co.toFixed(1)} ppm, RH ${hum.toFixed(1)}% - ${humEval.label}). Kondisi ini dapat menurunkan fokus belajar.`;
+        action.innerHTML = "<b>Rekomendasi:</b> Buka jendela atau aktifkan sirkulasi udara/exhaust untuk menstabilkan CO₂ dan kelembapan.";
+      } else {
+        badge.textContent = "Peringatan Paparan Tinggi";
+        summary.textContent = `Parameter melewati ambang batas sehat (CO₂ ${co2} ppm, CO ${co.toFixed(1)} ppm, RH ${hum.toFixed(1)}%). Berisiko memicu sakit kepala, iritasi, dan sesak napas.`;
+        action.innerHTML = "<b>Rekomendasi:</b> Segera lakukan ventilasi silang penuh, hentikan sumber emisi, dan evakuasi ruangan bila kadar CO tinggi.";
+      }
+    }
+
+    function handleBrandClick() {
+      if (currentAudience === "anak") {
+        pokeMascot();
+      } else {
+        switchTab("monitoring");
       }
     }
 
     function pokeMascot() {
+      if (currentAudience !== "anak") return;
       const avatar = document.getElementById("mascotAvatar");
-      if (!avatar) return;
-      avatar.style.transform = "scale(1.3) rotate(15deg)";
-      setTimeout(() => {
-        avatar.style.transform = "";
-      }, 250);
-      
-      try {
-        const ctx = getAudioCtx();
-        if (ctx) {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.25);
-        }
-      } catch (e) {}
-
+      if (avatar) {
+        avatar.style.transform = "scale(1.15) rotate(8deg)";
+        setTimeout(() => { avatar.style.transform = ""; }, 220);
+      }
+      playSimpleFeedback("good", 1);
       showDiscreetToast("Si Cero senang menyapamu! ☁️✨ Tetap jaga udara bersih ya!");
     }
 
-    function setSensorLevel(level, event) {
-      currentSensorLevel = level;
-      updateMascotMood(level);
-      const strip = document.getElementById("statusStrip");
-      const dot = document.getElementById("statusDot");
-      const title = document.getElementById("statusTitle");
-      const desc = document.getElementById("statusDesc");
-      const arc = document.getElementById("dialArc");
-      const chipCO2 = document.getElementById("chipCO2");
-      const chipCO = document.getElementById("chipCO");
-      const stationDot = document.getElementById("stationDot");
+    function setConnectionStatusUI(mode, message) {
+      const dot = document.getElementById("stationDot");
+      const text = document.getElementById("stationText");
+      if (dot) {
+        dot.className = "station-pulse-dot";
+        if (mode === "live") dot.classList.add("state-live");
+        else if (mode === "sim") dot.classList.add("state-sim");
+        else if (mode === "err") dot.classList.add("state-err");
+      }
+      if (text) text.textContent = message;
+    }
+
+    function setOfflineOrErrorState(reason) {
+      lastShownReading = null;
+      setConnectionStatusUI("err", "Menunggu Data ESP32");
+
       const valPM = document.getElementById("valPM");
       const valPMTile = document.getElementById("valPMTile");
       const valCO = document.getElementById("valCO");
+      const valTemp = document.getElementById("valTemp");
+      const valHum = document.getElementById("valHumidity");
 
-      document.querySelectorAll(".simulation-btn").forEach((b) => b.classList.remove("active"));
-      if (event && event.currentTarget) {
-        event.currentTarget.classList.add("active");
-      }
+      if (valPM) valPM.textContent = "--";
+      if (valPMTile) valPMTile.textContent = "-- ppm";
+      if (valCO) valCO.textContent = "-- ppm";
+      if (valTemp) valTemp.textContent = "-- °C";
+      if (valHum) valHum.textContent = "-- %";
 
-      if (level === "good") {
-        if (valPM) valPM.textContent = "520";
-        if (valPMTile) valPMTile.textContent = "520 ppm";
-        if (valCO) valCO.textContent = "1.2 ppm";
+      const title = document.getElementById("statusTitle");
+      const desc = document.getElementById("statusDesc");
+      if (title) title.textContent = "Data Sensor Belum Tersedia";
+      if (desc) desc.textContent = reason || "Belum ada data live di Firebase. Klik salah satu preset simulasi di bawah untuk menguji tampilan.";
 
-        strip.style.backgroundColor = "var(--status-good-bg)";
-        strip.style.borderColor = "var(--status-good-border)";
-        dot.style.backgroundColor = "var(--status-good)";
-        if (stationDot) stationDot.style.backgroundColor = "var(--status-good)";
-        if (arc) {
-          arc.style.stroke = "var(--status-good)";
-          arc.style.strokeDashoffset = "240";
-        }
-        title.textContent = "Kualitas Udara Sangat Baik & Segar";
-        desc.textContent = "CO₂ 520 ppm (rentang normal 400–1.000 ppm) & CO 1.2 ppm (aman 0–9 ppm). Sirkulasi udara berfungsi optimal.";
-        if (chipCO2) {
-          chipCO2.textContent = "Sangat Baik";
-          chipCO2.className = "telemetry-chip mono good";
-        }
-        if (chipCO) {
-          chipCO.textContent = "Aman";
-          chipCO.className = "telemetry-chip mono good";
-        }
-      } else if (level === "mid") {
-        if (valPM) valPM.textContent = "1420";
-        if (valPMTile) valPMTile.textContent = "1420 ppm";
-        if (valCO) valCO.textContent = "16.0 ppm";
-
-        strip.style.backgroundColor = "var(--status-mid-bg)";
-        strip.style.borderColor = "var(--status-mid-border)";
-        dot.style.backgroundColor = "var(--status-mid)";
-        if (stationDot) stationDot.style.backgroundColor = "var(--status-mid)";
-        if (arc) {
-          arc.style.stroke = "var(--status-mid)";
-          arc.style.strokeDashoffset = "130";
-        }
-        title.textContent = "Kualitas Udara Mulai Menurun (Perhatian)";
-        desc.textContent = "CO₂ 1.420 ppm (1.001–2.000 ppm, memicu rasa kantuk & kurang fokus) atau CO 16.0 ppm (berisiko bagi anak & penderita asma).";
-        if (chipCO2) {
-          chipCO2.textContent = "Mulai Buruk";
-          chipCO2.className = "telemetry-chip mono mid";
-        }
-        if (chipCO) {
-          chipCO.textContent = "Batas Sedang";
-          chipCO.className = "telemetry-chip mono mid";
-        }
-      } else {
-        if (valPM) valPM.textContent = "2850";
-        if (valPMTile) valPMTile.textContent = "2850 ppm";
-        if (valCO) valCO.textContent = "48.0 ppm";
-
-        strip.style.backgroundColor = "var(--status-bad-bg)";
-        strip.style.borderColor = "var(--status-bad-border)";
-        dot.style.backgroundColor = "var(--status-bad)";
-        if (stationDot) stationDot.style.backgroundColor = "var(--status-bad)";
-        if (arc) {
-          arc.style.stroke = "var(--status-bad)";
-          arc.style.strokeDashoffset = "25";
-        }
-        title.textContent = "Kualitas Udara Buruk / Berbahaya";
-        desc.textContent = "CO₂ 2.850 ppm (2.001–5.000 ppm, pusing & Sick Building Syndrome) dan CO 48.0 ppm (mual & lelah). Segera buka ventilasi!";
-        if (chipCO2) {
-          chipCO2.textContent = "Buruk";
-          chipCO2.className = "telemetry-chip mono bad";
-        }
-        if (chipCO) {
-          chipCO.textContent = "Buruk";
-          chipCO.className = "telemetry-chip mono bad";
-        }
+      const arc = document.getElementById("dialArc");
+      if (arc) {
+        arc.style.stroke = "var(--border-hairline)";
+        arc.style.strokeDashoffset = "534";
       }
     }
 
-    // Evaluator realtime telemetri sensor ESP32
-    function updateLiveSensorEvaluation(co2, co) {
-      const chipCO2 = document.getElementById("chipCO2");
-      const chipCO = document.getElementById("chipCO");
-      const strip = document.getElementById("statusStrip");
-      const dot = document.getElementById("statusDot");
-      const title = document.getElementById("statusTitle");
-      const desc = document.getElementById("statusDesc");
-      const arc = document.getElementById("dialArc");
-      const stationDot = document.getElementById("stationDot");
+    function updateTelemetryDisplay(co2Val, coVal, tempVal, humVal, source) {
+      const co2 = Number(co2Val) || 0;
+      const co = Number(coVal) || 0;
+      const temp = Number(tempVal) || 0;
+      const hum = Number(humVal) || 0;
 
-      // 1. Evaluasi CO2 (Baku Mutu Ruangan)
+      lastShownReading = { co2, co, temp, humidity: hum, source };
+
+      const valPM = document.getElementById("valPM");
+      const valPMTile = document.getElementById("valPMTile");
+      const valCO = document.getElementById("valCO");
+      const valTemp = document.getElementById("valTemp");
+      const valHum = document.getElementById("valHumidity");
+
+      if (valPM) valPM.textContent = Math.round(co2);
+      if (valPMTile) valPMTile.textContent = `${Math.round(co2)} ppm`;
+      if (valCO) valCO.textContent = `${co.toFixed(1)} ppm`;
+      if (valTemp) valTemp.textContent = `${temp.toFixed(1)} °C`;
+      if (valHum) valHum.textContent = `${hum.toFixed(1)} %`;
+
+      // Evaluasi CO2
       let co2Status = "good";
-      let co2Text = "Normal";
-      if (co2 > 5000) {
-        co2Status = "bad"; co2Text = "Kondisi Berbahaya";
-      } else if (co2 > 2000) {
-        co2Status = "bad"; co2Text = "Kualitas Buruk";
-      } else if (co2 > 1000) {
-        co2Status = "mid"; co2Text = "Mulai Buruk";
-      } else if (co2 >= 801) {
-        co2Status = "good"; co2Text = "Batas Normal";
-      } else {
-        co2Status = "good"; co2Text = "Sangat Baik";
-      }
+      let co2Text = "Sangat Baik";
+      if (co2 > 5000) { co2Status = "bad"; co2Text = "Berbahaya"; }
+      else if (co2 > 2000) { co2Status = "bad"; co2Text = "Buruk"; }
+      else if (co2 > 1000) { co2Status = "mid"; co2Text = "Menurun"; }
+      else if (co2 >= 801) { co2Status = "good"; co2Text = "Normal"; }
 
+      const chipCO2 = document.getElementById("chipCO2");
       if (chipCO2) {
         chipCO2.textContent = co2Text;
         chipCO2.className = `telemetry-chip mono ${co2Status}`;
       }
 
-      // 2. Evaluasi CO (Baku Mutu Ruangan)
+      // Evaluasi CO
       let coStatus = "good";
       let coText = "Aman";
-      if (co > 400) {
-        coStatus = "bad"; coText = "Darurat Fatal";
-      } else if (co > 100) {
-        coStatus = "bad"; coText = "Sangat Bahaya";
-      } else if (co > 35) {
-        coStatus = "bad"; coText = "Kualitas Buruk";
-      } else if (co > 9) {
-        coStatus = "mid"; coText = "Batas Sedang";
-      } else {
-        coStatus = "good"; coText = "Sangat Baik";
-      }
+      if (co > 400) { coStatus = "bad"; coText = "Darurat"; }
+      else if (co > 100) { coStatus = "bad"; coText = "Sangat Bahaya"; }
+      else if (co > 35) { coStatus = "bad"; coText = "Buruk"; }
+      else if (co > 9) { coStatus = "mid"; coText = "Sedang"; }
 
+      const chipCO = document.getElementById("chipCO");
       if (chipCO) {
         chipCO.textContent = coText;
         chipCO.className = `telemetry-chip mono ${coStatus}`;
       }
 
-      // 3. Status Keseluruhan
+      // Evaluasi Suhu
+      const tempEval = evaluateTemp(temp);
+      const chipTemp = document.getElementById("chipTemp");
+      if (chipTemp) {
+        chipTemp.textContent = tempEval.label;
+        chipTemp.className = `telemetry-chip mono ${tempEval.status}`;
+      }
+
+      // Evaluasi Humidity
+      const humEval = evaluateHumidity(hum);
+      const chipHum = document.getElementById("chipHumidity");
+      if (chipHum) {
+        chipHum.textContent = humEval.label;
+        chipHum.className = `telemetry-chip mono ${humEval.status}`;
+      }
+
+      // Status Keseluruhan
       let overall = "good";
       if (co2Status === "bad" || coStatus === "bad") {
         overall = "bad";
-      } else if (co2Status === "mid" || coStatus === "mid") {
+      } else if (co2Status === "mid" || coStatus === "mid" || humEval.status === "bad" || humEval.status === "mid") {
         overall = "mid";
       }
 
-      updateMascotMood(overall);
-      if (overall === "good") {
-        strip.style.backgroundColor = "var(--status-good-bg)";
-        strip.style.borderColor = "var(--status-good-border)";
-        dot.style.backgroundColor = "var(--status-good)";
-        if (stationDot) stationDot.style.backgroundColor = "var(--status-good)";
-        if (arc) {
-          arc.style.stroke = "var(--status-good)";
-          arc.style.strokeDashoffset = "240";
+      // Update Dial Arc (400-3000 ppm scale)
+      const arc = document.getElementById("dialArc");
+      if (arc) {
+        const clamped = Math.max(0, Math.min(3000, co2));
+        const ratio = clamped / 3000;
+        const offset = Math.round(534 - ratio * 490);
+        arc.style.strokeDashoffset = String(offset);
+        arc.style.stroke = overall === "bad" ? "var(--status-bad)" : overall === "mid" ? "var(--status-mid)" : "var(--status-good)";
+      }
+
+      // Update Status Strip
+      const strip = document.getElementById("statusStrip");
+      const dot = document.getElementById("statusDot");
+      const title = document.getElementById("statusTitle");
+      const desc = document.getElementById("statusDesc");
+
+      if (strip && dot && title && desc) {
+        if (overall === "good") {
+          strip.style.backgroundColor = "var(--status-good-bg)";
+          strip.style.borderColor = "var(--status-good-border)";
+          dot.style.backgroundColor = "var(--status-good)";
+          title.textContent = "Kualitas Udara Sangat Baik & Nyaman";
+          desc.textContent = `CO₂ ${Math.round(co2)} ppm, CO ${co.toFixed(1)} ppm, suhu ${temp.toFixed(1)}°C, dan kelembapan ${hum.toFixed(1)}% RH dalam kondisi optimal.`;
+        } else if (overall === "mid") {
+          strip.style.backgroundColor = "var(--status-mid-bg)";
+          strip.style.borderColor = "var(--status-mid-border)";
+          dot.style.backgroundColor = "var(--status-mid)";
+          title.textContent = "Kualitas Udara Menurun (Perlu Ventilasi)";
+          desc.textContent = `CO₂ ${Math.round(co2)} ppm, CO ${co.toFixed(1)} ppm, dan kelembapan ${hum.toFixed(1)}% RH (${humEval.label}). Dianjurkan membuka sirkulasi udara.`;
+        } else {
+          strip.style.backgroundColor = "var(--status-bad-bg)";
+          strip.style.borderColor = "var(--status-bad-border)";
+          dot.style.backgroundColor = "var(--status-bad)";
+          title.textContent = (co > 100 || co2 > 5000) ? "Kondisi Bahaya / Kritis" : "Kualitas Udara Buruk";
+          desc.textContent = `Ambang batas terlewati (CO₂ ${Math.round(co2)} ppm, CO ${co.toFixed(1)} ppm, RH ${hum.toFixed(1)}%). Lakukan ventilasi penuh atau evakuasi.`;
         }
-        if (title) title.textContent = "Kualitas Udara Sangat Baik & Segar";
-        if (desc) desc.textContent = `CO₂ ${co2} ppm & CO ${typeof co === 'number' ? co.toFixed(1) : co} ppm dalam batas aman. Sirkulasi udara berfungsi optimal.`;
-      } else if (overall === "mid") {
-        strip.style.backgroundColor = "var(--status-mid-bg)";
-        strip.style.borderColor = "var(--status-mid-border)";
-        dot.style.backgroundColor = "var(--status-mid)";
-        if (stationDot) stationDot.style.backgroundColor = "var(--status-mid)";
-        if (arc) {
-          arc.style.stroke = "var(--status-mid)";
-          arc.style.strokeDashoffset = "130";
-        }
-        if (title) title.textContent = "Kualitas Udara Mulai Menurun (Perhatian)";
-        if (desc) {
-          if (co2 > 1000) {
-            desc.textContent = `CO₂ ${co2} ppm (1.001–2.000 ppm): dapat menyebabkan kantuk & konsentrasi menurun. Dianjurkan membuka ventilasi.`;
-          } else {
-            desc.textContent = `CO ${typeof co === 'number' ? co.toFixed(1) : co} ppm (10–35 ppm): berisiko bagi anak-anak, lansia, atau penderita asma jika terpapar lama.`;
-          }
-        }
+      }
+
+      updateMascotMood(overall, humEval, hum);
+      updateAdvisoryPanel(overall, Math.round(co2), co, temp, hum, humEval);
+
+      if (source === "sim") {
+        setConnectionStatusUI("sim", "Mode Simulasi Uji");
       } else {
-        strip.style.backgroundColor = "var(--status-bad-bg)";
-        strip.style.borderColor = "var(--status-bad-border)";
-        dot.style.backgroundColor = "var(--status-bad)";
-        if (stationDot) stationDot.style.backgroundColor = "var(--status-bad)";
-        if (arc) {
-          arc.style.stroke = "var(--status-bad)";
-          arc.style.strokeDashoffset = "25";
-        }
-        if (title) title.textContent = (co > 100 || co2 > 5000) ? "Kondisi Bahaya / Kritis!" : "Kualitas Udara Buruk";
-        if (desc) {
-          desc.textContent = `Konsentrasi gas melebihi ambang batas sehat (CO₂ ${co2} ppm / CO ${typeof co === 'number' ? co.toFixed(1) : co} ppm). Berpotensi memicu pusing/mual. Segera lakukan ventilasi atau evakuasi!`;
-        }
+        setConnectionStatusUI("live", "ESP32 LIVE · Firebase");
       }
     }
 
-    // 5. Audio Synthesizer (Subtle, gentle feedback)
+    function markSimButtonActive(btnId) {
+      document.querySelectorAll(".simulation-btn").forEach((b) => b.classList.remove("active"));
+      const target = document.getElementById(btnId);
+      if (target) target.classList.add("active");
+    }
+
+    function setLiveMode(event) {
+      isSimulationMode = false;
+      markSimButtonActive("simBtnLive");
+      if (lastLiveReading) {
+        updateTelemetryDisplay(
+          lastLiveReading.co2,
+          lastLiveReading.co,
+          lastLiveReading.temperature,
+          lastLiveReading.humidity,
+          "live"
+        );
+      } else {
+        setOfflineOrErrorState("Menunggu data sensor ESP32 masuk ke Firebase Realtime Database.");
+      }
+    }
+
+    function setSensorLevel(level, event) {
+      isSimulationMode = true;
+      if (level === "good") {
+        markSimButtonActive("simBtnGood");
+        updateTelemetryDisplay(520, 1.2, 24.5, 52.0, "sim");
+      } else if (level === "mid") {
+        markSimButtonActive("simBtnMid");
+        updateTelemetryDisplay(1420, 16.0, 29.5, 68.0, "sim");
+      } else {
+        markSimButtonActive("simBtnBad");
+        updateTelemetryDisplay(2850, 48.0, 33.5, 78.0, "sim");
+      }
+    }
+
+    // 5. Audio Synthesizer (Gentle feedback)
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCls = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCls) return null;
+        audioCtx = new AudioCls();
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
@@ -1194,6 +1540,7 @@
     function playSimpleFeedback(type, multiplier = 1) {
       try {
         const ctx = getAudioCtx();
+        if (!ctx) return;
         const t = ctx.currentTime;
 
         if (type === "good") {
@@ -1205,7 +1552,7 @@
           const baseFreq = 520 + Math.min(multiplier - 1, 4) * 85;
           osc.frequency.setValueAtTime(baseFreq, t);
           osc.frequency.setValueAtTime(baseFreq * 1.25, t + 0.04);
-          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.setValueAtTime(0.06, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
           osc.start(t);
           osc.stop(t + 0.14);
@@ -1217,7 +1564,7 @@
           osc.type = "triangle";
           osc.frequency.setValueAtTime(240, t);
           osc.frequency.setValueAtTime(140, t + 0.08);
-          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.setValueAtTime(0.07, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
           osc.start(t);
           osc.stop(t + 0.18);
@@ -1233,40 +1580,28 @@
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
           osc.start(t);
           osc.stop(t + 0.12);
-        } else if (type === "powerup") {
+        } else if (type === "powerup" || type === "win") {
           [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, t + idx * 0.04);
-            gain.gain.setValueAtTime(0.06, t + idx * 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.04 + 0.1);
-            osc.start(t + idx * 0.04);
-            osc.stop(t + idx * 0.04 + 0.1);
+            osc.frequency.setValueAtTime(freq, t + idx * 0.05);
+            gain.gain.setValueAtTime(0.06, t + idx * 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.05 + 0.15);
+            osc.start(t + idx * 0.05);
+            osc.stop(t + idx * 0.05 + 0.15);
           });
-        } else if (type === "flash") {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(880, t);
-          osc.frequency.exponentialRampToValueAtTime(220, t + 0.22);
-          gain.gain.setValueAtTime(0.06, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-          osc.start(t);
-          osc.stop(t + 0.22);
-        } else if (type === "shield_break") {
+        } else if (type === "flash" || type === "shield_break") {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(540, t);
-          osc.frequency.setValueAtTime(280, t + 0.09);
-          gain.gain.setValueAtTime(0.08, t);
+          osc.frequency.setValueAtTime(640, t);
+          osc.frequency.exponentialRampToValueAtTime(220, t + 0.2);
+          gain.gain.setValueAtTime(0.06, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
           osc.start(t);
           osc.stop(t + 0.2);
@@ -1276,36 +1611,27 @@
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.type = "sine";
-          osc.frequency.setValueAtTime(800, t);
-          gain.gain.setValueAtTime(0.03, t);
+          osc.frequency.setValueAtTime(780, t);
+          gain.gain.setValueAtTime(0.025, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
           osc.start(t);
           osc.stop(t + 0.04);
-        } else if (type === "win") {
-          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, t + idx * 0.08);
-            gain.gain.setValueAtTime(0.08, t + idx * 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.08 + 0.25);
-            osc.start(t + idx * 0.08);
-            osc.stop(t + idx * 0.08 + 0.25);
-          });
         }
       } catch (e) {}
     }
 
+    let toastTimer = null;
     function showDiscreetToast(msg) {
       const toast = document.getElementById("discreetToast");
-      document.getElementById("toastText").textContent = msg;
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1200);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
     }
 
-    // 6. Educational Arcade Engine (High Score Attack, 45s Timer, Dynamic Waves & Unlimited Score)
+    // 6. Interactive Simulation Engine
     let simScore = 0;
     let simLives = 3;
     let simTimeLeft = 45;
@@ -1319,111 +1645,99 @@
     let countdownTimer = null;
     const activeDropTimers = new Set();
 
-    // Rekor Skor Tertinggi (tersimpan di LocalStorage browser)
     let simHighScore = parseInt(localStorage.getItem("sub_arcade_highscore") || "0", 10);
     if (isNaN(simHighScore)) simHighScore = 0;
 
     function updateHighScoreDisplays() {
       const menuEl = document.getElementById("menuHighScore");
-      if (menuEl) menuEl.innerText = `${simHighScore} Poin`;
+      if (menuEl) menuEl.textContent = `${simHighScore} Poin`;
       const hudEl = document.getElementById("hudHighScore");
-      if (hudEl) hudEl.innerText = simHighScore;
+      if (hudEl) hudEl.textContent = simHighScore;
     }
 
     const simItems = [
-      // Objek Sehat (+poin)
-      { name: "Pohon Asri", type: "good", points: 10, emoji: "🌳", weight: 20 },
-      { name: "Masker Sehat", type: "good", points: 10, emoji: "😷", weight: 20 },
-      { name: "Awan Bersih", type: "good", points: 10, emoji: "☁️", weight: 15 },
-      { name: "Daun Segar", type: "good", points: 5, emoji: "🍃", weight: 15 },
-      { name: "Air Murni", type: "good", points: 5, emoji: "💧", weight: 15 },
+      { name: "Oksigen Segar", code: "O₂ +10", type: "good", points: 10, emoji: "🌳", weight: 20 },
+      { name: "Masker Medis", code: "FILTER", type: "good", points: 10, emoji: "😷", weight: 20 },
+      { name: "Udara Bersih", code: "CLEAN", type: "good", points: 10, emoji: "☁️", weight: 15 },
+      { name: "Vegetasi", code: "VEG +5", type: "good", points: 5, emoji: "🍃", weight: 15 },
+      { name: "Kelembapan Ideal", code: "RH +5", type: "good", points: 5, emoji: "💧", weight: 15 },
 
-      // Polutan Ringan / Sedang (-1 ❤️)
-      { name: "Asap Industri", type: "bad", damage: 1, emoji: "🏭", weight: 18 },
-      { name: "Gas Knalpot", type: "bad", damage: 1, emoji: "🚗", weight: 18 },
-      { name: "Bakar Sampah", type: "bad", damage: 1, emoji: "🗑️", weight: 15 },
-      { name: "Debu Pekat", type: "bad", damage: 1, emoji: "💨", weight: 12 },
+      { name: "Asap Industri", code: "SO₂", type: "bad", damage: 1, emoji: "🏭", weight: 18 },
+      { name: "Gas Knalpot", code: "CO", type: "bad", damage: 1, emoji: "🚗", weight: 18 },
+      { name: "Bakar Sampah", code: "DIOXIN", type: "bad", damage: 1, emoji: "🗑️", weight: 15 },
+      { name: "Partikulat", code: "PM2.5", type: "bad", damage: 1, emoji: "💨", weight: 12 },
 
-      // Bahaya Toksik Berat (-2 ❤️)
-      { name: "Limbah Beracun", type: "hazard", damage: 2, emoji: "☣️", weight: 8 },
+      { name: "Limbah Toksik", code: "TOXIC -2", type: "hazard", damage: 2, emoji: "☣️", weight: 8 },
 
-      // Power-ups Spesial
-      { name: "Perisai Udara", type: "shield", emoji: "🛡️", weight: 6 },
-      { name: "Filter Kilat", type: "flash", points: 15, emoji: "⚡", weight: 5 },
+      { name: "Perisai Udara", code: "SHIELD", type: "shield", emoji: "🛡️", weight: 6 },
+      { name: "Filter Kilat", code: "PURGE", type: "flash", points: 15, emoji: "⚡", weight: 5 },
     ];
 
-    function updateHUD() {
-      // 1. Skor Display (Unlimited High Score)
-      const scoreEl = document.getElementById("score-display");
-      if (scoreEl) scoreEl.innerText = simScore;
-
-      // 2. Batas Kesempatan (Hearts)
-      const livesEl = document.getElementById("lives-display");
-      if (livesEl) {
+    function formatLivesDisplay(lives) {
+      if (currentAudience === "anak") {
         let hearts = "";
-        for (let i = 0; i < Math.max(0, simLives); i++) hearts += "❤️";
-        for (let i = Math.max(0, simLives); i < 3; i++) hearts += "🖤";
-        livesEl.innerText = hearts;
+        for (let i = 0; i < Math.max(0, lives); i++) hearts += "❤️";
+        for (let i = Math.max(0, lives); i < 3; i++) hearts += "🖤";
+        return hearts;
       }
+      return `${Math.max(0, lives)}/3`;
+    }
 
-      // 3. Timer Countdown (45 Detik)
+    function updateHUD() {
+      const scoreEl = document.getElementById("score-display");
+      if (scoreEl) scoreEl.textContent = simScore;
+
+      const livesEl = document.getElementById("lives-display");
+      if (livesEl) livesEl.textContent = formatLivesDisplay(simLives);
+
       const timeEl = document.getElementById("time-display");
       const timerPill = document.getElementById("timerPill");
       if (timeEl) {
         const mins = Math.floor(Math.max(0, simTimeLeft) / 60);
         const secs = Math.max(0, simTimeLeft) % 60;
-        timeEl.innerText = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        timeEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
       }
       if (timerPill) {
-        if (simTimeLeft <= 10 && simTimeLeft > 0) {
-          timerPill.classList.add("urgent");
-        } else {
-          timerPill.classList.remove("urgent");
-        }
+        timerPill.classList.toggle("urgent", simTimeLeft <= 10 && simTimeLeft > 0);
       }
 
-      // 4. Combo Streak & Multiplier
       const streakEl = document.getElementById("streakDisplay");
-      if (streakEl) streakEl.innerText = simComboStreak;
+      if (streakEl) streakEl.textContent = simComboStreak;
 
       const comboBadge = document.getElementById("comboBadge");
       if (comboBadge) {
         if (simComboStreak >= 10) {
-          comboBadge.textContent = "SUPER COMBO 4x 🌟";
+          comboBadge.textContent = currentAudience === "anak" ? "SUPER COMBO 4x 🌟" : "COMBO 4x";
           comboBadge.style.display = "inline-flex";
-          comboBadge.style.backgroundColor = "var(--status-bad)";
         } else if (simComboStreak >= 6) {
-          comboBadge.textContent = "COMBO 3x ⚡";
+          comboBadge.textContent = currentAudience === "anak" ? "COMBO 3x ⚡" : "COMBO 3x";
           comboBadge.style.display = "inline-flex";
-          comboBadge.style.backgroundColor = "var(--status-mid)";
         } else if (simComboStreak >= 3) {
-          comboBadge.textContent = "COMBO 2x 🔥";
+          comboBadge.textContent = currentAudience === "anak" ? "COMBO 2x 🔥" : "COMBO 2x";
           comboBadge.style.display = "inline-flex";
-          comboBadge.style.backgroundColor = "var(--status-mid)";
         } else {
           comboBadge.style.display = "none";
         }
       }
 
-      // 5. Shield Badge
       const shieldBadge = document.getElementById("shieldBadge");
       if (shieldBadge) {
+        shieldBadge.textContent = currentAudience === "anak" ? "🛡️ SHIELD AKTIF" : "PERISAI AKTIF";
         shieldBadge.style.display = simShield ? "inline-flex" : "none";
       }
 
-      // 6. Dynamic Level Wave (Skor Tanpa Batas)
       let currentLevel = 1;
       let levelText = "LEVEL 1: UDARA PAGI";
       if (simScore >= 180) {
         currentLevel = 3;
-        levelText = "LEVEL 3: BADAI POLUSI ☠️";
+        levelText = currentAudience === "anak" ? "LEVEL 3: BADAI POLUSI ☠️" : "LEVEL 3: PAPARAN TINGGI";
       } else if (simScore >= 70) {
         currentLevel = 2;
-        levelText = "LEVEL 2: ANGIN KENCANG 🌪️";
+        levelText = currentAudience === "anak" ? "LEVEL 2: ANGIN KENCANG 🌪️" : "LEVEL 2: DISPERSI ANGIN";
       }
       simLevel = currentLevel;
       const levelEl = document.getElementById("levelDisplay");
-      if (levelEl) levelEl.innerText = levelText;
+      if (levelEl) levelEl.textContent = levelText;
     }
 
     function setScreen(id) {
@@ -1435,20 +1749,16 @@
       if (target) {
         target.style.display = (id === "screen-gameplay" || id === "screen-menu") ? "flex" : "block";
       }
-      lucide.createIcons();
+      refreshLucideIcons();
     }
 
     function startCountdown() {
       if (countdownTimer) clearInterval(countdownTimer);
       countdownTimer = setInterval(() => {
         if (!simActive || simPaused) return;
-
         simTimeLeft--;
-        if (simTimeLeft <= 10 && simTimeLeft > 0) {
-          playSimpleFeedback("tick");
-        }
+        if (simTimeLeft <= 10 && simTimeLeft > 0) playSimpleFeedback("tick");
         updateHUD();
-
         if (simTimeLeft <= 0) {
           clearInterval(countdownTimer);
           countdownTimer = null;
@@ -1461,18 +1771,12 @@
       if (simActive) {
         simActive = false;
         simPaused = true;
-        if (spawnTimer) {
-          clearInterval(spawnTimer);
-          spawnTimer = null;
-        }
-        if (countdownTimer) {
-          clearInterval(countdownTimer);
-          countdownTimer = null;
-        }
+        if (spawnTimer) { clearInterval(spawnTimer); spawnTimer = null; }
+        if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
         const overlay = document.getElementById("pauseOverlay");
         if (overlay) overlay.style.display = "flex";
         const pauseText = document.getElementById("pauseBtnText");
-        if (pauseText) pauseText.textContent = "▶️ Lanjut";
+        if (pauseText) pauseText.textContent = "Lanjut";
       }
     }
 
@@ -1487,7 +1791,7 @@
         const overlay = document.getElementById("pauseOverlay");
         if (overlay) overlay.style.display = "none";
         const pauseText = document.getElementById("pauseBtnText");
-        if (pauseText) pauseText.textContent = "⏸️ Jeda";
+        if (pauseText) pauseText.textContent = "Jeda";
 
         startCountdown();
 
@@ -1503,14 +1807,10 @@
     }
 
     function togglePauseSimulation() {
-      if (simActive) {
-        pauseSimulation();
-      } else if (simPaused || (simLives > 0 && simTimeLeft > 0)) {
-        resumeSimulation();
-      }
+      if (simActive) pauseSimulation();
+      else if (simPaused || (simLives > 0 && simTimeLeft > 0)) resumeSimulation();
     }
 
-    // Tangani saat pengguna berpindah tab jendela browser
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         if (simActive) pauseSimulation();
@@ -1536,25 +1836,22 @@
       simActive = true;
       simPaused = false;
 
-      // Bersihkan drop interval sebelumnya agar tidak menumpuk
       activeDropTimers.forEach((t) => clearInterval(t));
       activeDropTimers.clear();
 
       updateHUD();
       updateHighScoreDisplays();
-    updateMascotMood("good");
       setScreen("screen-gameplay");
 
       const board = document.getElementById("arcade-board");
       if (board) {
-        const drops = board.querySelectorAll(".game-drop-item");
-        drops.forEach((d) => d.remove());
+        board.querySelectorAll(".game-drop-item").forEach((d) => d.remove());
         const overlay = document.getElementById("pauseOverlay");
         if (overlay) overlay.style.display = "none";
       }
 
       const pauseText = document.getElementById("pauseBtnText");
-      if (pauseText) pauseText.textContent = "⏸️ Jeda";
+      if (pauseText) pauseText.textContent = "Jeda";
 
       startCountdown();
 
@@ -1570,10 +1867,7 @@
 
     function getRandomSimItem() {
       let pool = simItems.slice();
-      if (simLevel === 1) {
-        // Pada level 1 belum ada limbah beracun ☣️
-        pool = pool.filter((it) => it.type !== "hazard");
-      }
+      if (simLevel === 1) pool = pool.filter((it) => it.type !== "hazard");
       const totalWeight = pool.reduce((acc, it) => acc + (it.weight || 10), 0);
       let rand = Math.random() * totalWeight;
       for (const it of pool) {
@@ -1588,31 +1882,35 @@
       if (!board) return;
       const item = getRandomSimItem();
 
-      const el = document.createElement("div");
-      el.className = "game-drop-item";
-      el.innerHTML = item.emoji;
+      const el = document.createElement("button");
+      el.type = "button";
+      el.setAttribute("aria-label", item.name);
       el.dataset.type = item.type;
 
-      // Posisi horizontal awal (12% hingga 85%)
-      const baseX = Math.floor(Math.random() * 73) + 12;
+      if (currentAudience === "anak") {
+        el.className = "game-drop-item";
+        el.textContent = item.emoji;
+      } else {
+        const cls = item.type === "good" ? "token-good" : (item.type === "bad" || item.type === "hazard") ? "token-bad" : "token-power";
+        el.className = `game-drop-item mhs-token ${cls}`;
+        el.textContent = item.code;
+      }
+
+      const baseX = Math.floor(Math.random() * 68) + 12;
       el.style.left = `${baseX}%`;
       el.style.top = "-48px";
-
       board.appendChild(el);
 
       let topPos = -48;
-      // Kecepatan adaptif berdasarkan level
       let baseSpeed = Math.random() * 0.8 + 1.2;
       if (simLevel === 2) baseSpeed += 0.7;
       if (simLevel === 3) baseSpeed += 1.3;
 
-      // Parameter goyangan angin horizontal (wind drift)
       const windAmplitude = simLevel === 3 ? 20 : simLevel === 2 ? 12 : 0;
       const windFrequency = simLevel === 3 ? 0.06 : 0.04;
       const phaseOffset = Math.random() * Math.PI * 2;
 
-      let timer = null;
-      timer = setInterval(() => {
+      const timer = setInterval(() => {
         if (!simActive) {
           if (!simPaused) {
             clearInterval(timer);
@@ -1630,19 +1928,17 @@
           el.style.transform = `translate(calc(-50% + ${sway}px), 0)`;
         }
 
-        // Cek jika item mencapai batas bawah board
-        if (topPos >= board.clientHeight - 48) {
+        if (topPos >= board.clientHeight - 44) {
           clearInterval(timer);
           activeDropTimers.delete(timer);
           if (el.parentNode) el.remove();
 
-          // Penalti untuk item sehat yang terlewat
           if (item.type === "good") {
             simScore = Math.max(0, simScore - 3);
-            simComboStreak = 0; // Combo reset saat miss
+            simComboStreak = 0;
             updateHUD();
             playSimpleFeedback("miss");
-            showDiscreetToast("Partikel Sehat Terlewat! -3 Poin ⚠️");
+            showDiscreetToast(`${item.name} terlewat (-3 poin)`);
           }
         }
       }, 25);
@@ -1656,7 +1952,6 @@
         activeDropTimers.delete(timer);
         el.remove();
 
-        // 1. Objek Sehat (+poin dengan Combo Multiplier)
         if (item.type === "good") {
           simComboStreak++;
           if (simComboStreak > simMaxCombo) simMaxCombo = simComboStreak;
@@ -1669,7 +1964,6 @@
           const earned = item.points * multiplier;
           simScore += earned;
 
-          // Cek pembaruan Skor Tertinggi seketika
           if (simScore > simHighScore) {
             simHighScore = simScore;
             localStorage.setItem("sub_arcade_highscore", simHighScore);
@@ -1679,38 +1973,29 @@
           playSimpleFeedback("good", multiplier);
           updateHUD();
 
-          const comboTxt = multiplier > 1 ? ` (${multiplier}x Combo!)` : "";
-          showDiscreetToast(`+${earned} poin: ${item.emoji} ${item.name}${comboTxt}`);
-        }
-        // 2. Polutan atau Bahaya (-❤️)
-        else if (item.type === "bad" || item.type === "hazard") {
-          simComboStreak = 0; // Reset combo
-
+          const comboTxt = multiplier > 1 ? ` (${multiplier}x Combo)` : "";
+          showDiscreetToast(`+${earned} poin: ${item.name}${comboTxt}`);
+        } else if (item.type === "bad" || item.type === "hazard") {
+          simComboStreak = 0;
           if (simShield) {
-            // Perisai aktif menahan serangan
             simShield = false;
             playSimpleFeedback("shield_break");
             updateHUD();
-            showDiscreetToast(`🛡️ Perisai Udara menahan ${item.emoji} ${item.name}!`);
+            showDiscreetToast(`Perisai menahan ${item.name}`);
           } else {
             const dmg = item.damage || 1;
             simLives -= dmg;
             playSimpleFeedback("bad");
             updateHUD();
-            showDiscreetToast(`Terkena ${item.emoji} ${item.name} (-${dmg} ❤️)!`);
-
+            showDiscreetToast(`Terkena ${item.name} (-${dmg} kesempatan)`);
             if (simLives <= 0) triggerGameOver("lives");
           }
-        }
-        // 3. Power-Up: Perisai (Shield)
-        else if (item.type === "shield") {
+        } else if (item.type === "shield") {
           simShield = true;
           playSimpleFeedback("powerup");
           updateHUD();
-          showDiscreetToast("🛡️ Perisai Aktif! Menahan 1 serangan polutan.");
-        }
-        // 4. Power-Up: Filter Kilat (Flash Filter)
-        else if (item.type === "flash") {
+          showDiscreetToast("Perisai aktif: menahan 1 paparan polutan.");
+        } else if (item.type === "flash") {
           const currentDrops = board.querySelectorAll(".game-drop-item");
           let clearedCount = 0;
           currentDrops.forEach((d) => {
@@ -1727,7 +2012,7 @@
           }
           playSimpleFeedback("flash");
           updateHUD();
-          showDiscreetToast(`⚡ Filter Kilat! ${clearedCount} Polutan dibersihkan (+15 poin)!`);
+          showDiscreetToast(`Filter Kilat: ${clearedCount} polutan dibersihkan (+15 poin)`);
         }
       };
     }
@@ -1751,37 +2036,30 @@
       updateHighScoreDisplays();
 
       const recordBanner = document.getElementById("new-record-banner");
-      if (recordBanner) {
-        recordBanner.style.display = isNewRecord ? "block" : "none";
-      }
+      if (recordBanner) recordBanner.style.display = isNewRecord ? "block" : "none";
 
       const scoreEl = document.getElementById("win-score");
-      if (scoreEl) scoreEl.innerText = `${simScore} Poin`;
+      if (scoreEl) scoreEl.textContent = `${simScore} Poin`;
 
       const highScoreEl = document.getElementById("win-highscore");
-      if (highScoreEl) highScoreEl.innerText = `${simHighScore} Poin`;
+      if (highScoreEl) highScoreEl.textContent = `${simHighScore} Poin`;
 
       const comboEl = document.getElementById("win-combo");
-      if (comboEl) comboEl.innerText = `${simMaxCombo}x Streak`;
+      if (comboEl) comboEl.textContent = `${simMaxCombo}x Streak`;
 
       const livesEl = document.getElementById("win-lives");
-      if (livesEl) {
-        let hearts = "";
-        for (let i = 0; i < Math.max(0, simLives); i++) hearts += "❤️";
-        for (let i = Math.max(0, simLives); i < 3; i++) hearts += "🖤";
-        livesEl.innerText = hearts;
-      }
+      if (livesEl) livesEl.textContent = formatLivesDisplay(simLives);
 
       let stars = "⭐⭐⭐";
       if (simScore < 80) stars = "⭐";
       else if (simScore < 160) stars = "⭐⭐";
       const starsEl = document.getElementById("win-stars");
-      if (starsEl) starsEl.innerText = stars;
+      if (starsEl) starsEl.textContent = stars;
 
       setScreen("screen-win");
     }
 
-    function triggerGameOver(reason) {
+    function triggerGameOver() {
       simActive = false;
       simPaused = false;
       if (spawnTimer) clearInterval(spawnTimer);
@@ -1800,18 +2078,16 @@
       updateHighScoreDisplays();
 
       const recordBanner = document.getElementById("gameover-record-banner");
-      if (recordBanner) {
-        recordBanner.style.display = isNewRecord ? "block" : "none";
-      }
+      if (recordBanner) recordBanner.style.display = isNewRecord ? "block" : "none";
 
       const scoreEl = document.getElementById("final-score-over");
-      if (scoreEl) scoreEl.innerText = `${simScore} Poin`;
+      if (scoreEl) scoreEl.textContent = `${simScore} Poin`;
 
       const highScoreEl = document.getElementById("over-highscore");
-      if (highScoreEl) highScoreEl.innerText = `${simHighScore} Poin`;
+      if (highScoreEl) highScoreEl.textContent = `${simHighScore} Poin`;
 
       const comboEl = document.getElementById("over-combo");
-      if (comboEl) comboEl.innerText = `${simMaxCombo}x Streak`;
+      if (comboEl) comboEl.textContent = `${simMaxCombo}x Streak`;
 
       setScreen("screen-gameover");
     }
@@ -1826,8 +2102,7 @@
 
       const board = document.getElementById("arcade-board");
       if (board) {
-        const drops = board.querySelectorAll(".game-drop-item");
-        drops.forEach((d) => d.remove());
+        board.querySelectorAll(".game-drop-item").forEach((d) => d.remove());
         const overlay = document.getElementById("pauseOverlay");
         if (overlay) overlay.style.display = "none";
       }
@@ -1840,8 +2115,12 @@
       switchTab("monitoring");
     }
 
-    // Inisialisasi tampilan High Score saat halaman dimuat
-    updateHighScoreDisplays();
+    // Inisialisasi saat DOM siap
+    document.addEventListener("DOMContentLoaded", () => {
+      initPreferences();
+      updateHighScoreDisplays();
+      refreshLucideIcons();
+    });
   </script>
 
   <!-- =========================================================================
@@ -1866,6 +2145,13 @@
         "https://sahabat-udara-bersih-b3629-default-rtdb.asia-southeast1.firebasedatabase.app",
     };
 
+    let receivedFirstSnapshot = false;
+    setTimeout(() => {
+      if (!receivedFirstSnapshot && !isSimulationMode) {
+        setOfflineOrErrorState("Belum ada respons dari Firebase (offline atau perangkat ESP32 sedang mati). Gunakan tombol simulasi di bawah untuk menguji tampilan.");
+      }
+    }, 4500);
+
     try {
       const app = initializeApp(firebaseConfig);
       const db = getDatabase(app);
@@ -1873,39 +2159,41 @@
       onValue(
         ref(db, "sensor/current"),
         (snap) => {
+          receivedFirstSnapshot = true;
           const d = snap.val();
-          if (!d) return;
+          if (!d) {
+            if (!isSimulationMode) {
+              setOfflineOrErrorState("Node sensor/current di Firebase masih kosong. Nyalakan perangkat ESP32 atau pilih preset simulasi.");
+            }
+            return;
+          }
 
           const co2 = d.co2 !== undefined ? d.co2 : (d.pm25 !== undefined ? d.pm25 : 0);
           const co = d.co !== undefined ? d.co : 0;
-          const temp = d.temperature !== undefined ? d.temperature : 0;
+          const temperature = d.temperature !== undefined ? d.temperature : 0;
+          const humidity = d.humidity !== undefined ? d.humidity : 0;
 
-          const pmEl = document.getElementById("valPM");
-          const pmTileEl = document.getElementById("valPMTile");
-          const coEl = document.getElementById("valCO");
-          const tempEl = document.getElementById("valTemp");
+          lastLiveReading = { co2, co, temperature, humidity };
 
-          if (pmEl) pmEl.textContent = co2;
-          if (pmTileEl) pmTileEl.textContent = `${co2} ppm`;
-          if (coEl) coEl.textContent = typeof co === "number" ? co.toFixed(1) + " ppm" : co;
-          if (tempEl) tempEl.textContent = (typeof temp === "number" ? temp.toFixed(1) : temp) + "°C";
-
-          if (typeof updateLiveSensorEvaluation === "function") {
-            updateLiveSensorEvaluation(co2, co);
-          } else {
-            if (co2 > 2000 || co > 35) {
-              setSensorLevel("bad");
-            } else if (co2 > 1000 || co > 9) {
-              setSensorLevel("mid");
-            } else {
-              setSensorLevel("good");
-            }
+          if (!isSimulationMode) {
+            markSimButtonActive("simBtnLive");
+            updateTelemetryDisplay(co2, co, temperature, humidity, "live");
           }
         },
-        (err) => console.warn("Firebase listener note:", err.message)
+        (err) => {
+          receivedFirstSnapshot = true;
+          console.warn("Firebase listener note:", err.message);
+          if (!isSimulationMode) {
+            setOfflineOrErrorState("Gagal membaca Firebase (" + err.message + "). Gunakan preset simulasi di bawah untuk menguji antarmuka.");
+          }
+        }
       );
     } catch (e) {
+      receivedFirstSnapshot = true;
       console.warn("Firebase init note:", e);
+      if (!isSimulationMode) {
+        setOfflineOrErrorState("Koneksi Firebase tidak tersedia. Gunakan tombol simulasi di bawah untuk menguji antarmuka.");
+      }
     }
   </script>
 </body>
